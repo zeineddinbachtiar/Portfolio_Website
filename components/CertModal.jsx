@@ -6,6 +6,7 @@ export default function CertModal({ cert, onClose }) {
   const previouslyFocusedRef = useRef(null)
   const onCloseRef = useRef(onClose)
   const isOpen = Boolean(cert)
+  const isPdf = Boolean(cert?.file && cert.file.toLowerCase().endsWith('.pdf'))
 
   onCloseRef.current = onClose
 
@@ -89,7 +90,7 @@ export default function CertModal({ cert, onClose }) {
         position: 'fixed', inset: 0, zIndex: 500,
         background: 'rgba(12,10,7,.75)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: '32px 24px',
+        padding: '16px',
       }}
     >
       <div
@@ -100,8 +101,9 @@ export default function CertModal({ cert, onClose }) {
         tabIndex={-1}
         onClick={e => e.stopPropagation()}
         style={{
-          background: '#fff', width: '100%', maxWidth: '720px',
-          maxHeight: '90vh', display: 'flex', flexDirection: 'column',
+          background: '#fff', width: '100%', maxWidth: '1100px',
+          height: '92vh', maxHeight: 'calc(100vh - 32px)',
+          minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column',
           boxShadow: '0 8px 48px rgba(0,0,0,.3)',
           animation: 'certIn .18s ease',
         }}
@@ -114,13 +116,13 @@ export default function CertModal({ cert, onClose }) {
           padding: '0 16px', height: '44px',
           borderBottom: '1px solid var(--rule)', background: '#FAFAF8', flexShrink: 0,
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, overflow: 'hidden' }}>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
               <rect x="2" y="1" width="10" height="14" rx="1" stroke="var(--ink)" strokeWidth="1.2"/>
               <path d="M5 5h6M5 8h6M5 11h4" stroke="var(--ink)" strokeWidth="1" strokeLinecap="round"/>
             </svg>
-            <h2 id="cert-modal-title" style={{ fontSize: '12px', fontWeight: 500, color: 'var(--ink)', margin: 0 }}>{cert.name}</h2>
-            <span style={{ fontSize: '11px', color: 'var(--muted)' }}>· {cert.issuer}</span>
+            <h2 id="cert-modal-title" style={{ fontSize: '12px', fontWeight: 500, color: 'var(--ink)', margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cert.name}</h2>
+            <span style={{ fontSize: '11px', color: 'var(--muted)', whiteSpace: 'nowrap' }}>· {cert.issuer}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <a
@@ -154,13 +156,13 @@ export default function CertModal({ cert, onClose }) {
 
         {/* Body — cert preview */}
         <div style={{
-          flex: 1, overflowY: 'auto', background: '#888',
+          flex: '1 1 auto', minHeight: 0, overflow: isPdf ? 'hidden' : 'auto', background: '#888',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: '24px', minHeight: '400px',
+          padding: '12px', boxSizing: 'border-box',
         }}>
           {cert.file ? (
-            cert.file.toLowerCase().endsWith('.pdf')
-              ? <iframe src={cert.file} title={`Certificate preview: ${cert.name}`} style={{ width: '100%', height: '520px', border: 'none' }} />
+            isPdf
+              ? <iframe src={cert.file} title={`Certificate preview: ${cert.name}`} style={{ width: '100%', height: '100%', flex: '1 1 auto', minHeight: 0, border: 'none' }} />
               : <img src={cert.file} alt={cert.name} style={{ maxWidth: '100%', maxHeight: '520px', objectFit: 'contain', boxShadow: '0 2px 16px rgba(0,0,0,.3)' }} />
           ) : (
             /* Placeholder — styled certificate card */
