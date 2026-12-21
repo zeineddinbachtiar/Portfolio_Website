@@ -85,27 +85,33 @@ function handleLeave(e) {
 }
 
 export default function Projects() {
-  const [mainIdx, setMainIdx] = useState(0)
-  const [carouselIdx, setCarouselIdx] = useState(0)
-  const [transitioning, setTransitioning] = useState(false)
+  const [{ mainIdx, carouselIdx }, setSelection] = useState({ mainIdx: 0, carouselIdx: 0 })
   const main = PROJECTS[mainIdx]
+  const alternatives = PROJECTS.filter((_, index) => index !== mainIdx)
+  const alternative = alternatives[carouselIdx]
 
-  const [slideDir, setSlideDir] = useState(1) // 1 = kanan, -1 = kiri
+  const goTo = (index) => {
+    setSelection(current => {
+      const count = PROJECTS.length - 1
+      return {
+        ...current,
+        carouselIdx: (index + count) % count,
+      }
+    })
+  }
 
-const [phase, setPhase] = useState('idle') // 'idle' | 'exit' | 'enter'
+  const selectProject = (projectIndex) => {
+    setSelection(current => {
+      const previousMain = current.mainIdx
+      const nextAlternatives = PROJECTS.filter((_, index) => index !== projectIndex)
+      const previousMainPosition = nextAlternatives.indexOf(PROJECTS[previousMain])
 
-const goTo = (i) => {
-  if (i === carouselIdx) return
-  const dir = i > carouselIdx || (carouselIdx === PROJECTS.length - 1 && i === 0) ? 1 : -1
-  setSlideDir(dir)
-  setPhase('exit')
-  setTimeout(() => {
-    setCarouselIdx(i)
-    setMainIdx(i)
-    setPhase('enter')
-    setTimeout(() => setPhase('idle'), 250)
-  }, 220)
-}
+      return {
+        mainIdx: projectIndex,
+        carouselIdx: previousMainPosition >= 0 ? previousMainPosition : 0,
+      }
+    })
+  }
 
   return (
     <div id="projects" style={{ padding: '0 24px', borderBottom: '1px solid var(--rule)' }}>
@@ -165,24 +171,26 @@ const goTo = (i) => {
           {PROJECTS.map((p, i) => {
             if (i === mainIdx) return null
             return (
-              <div key={p.slug}
-                onClick={() => setMainIdx(i)}
-                style={{ padding: '14px 0', borderBottom: '1px solid var(--rule)', cursor: 'pointer', transition: 'all .18s', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}
+              <button key={p.slug}
+                type="button"
+                aria-label={`Select ${p.title} as the featured project`}
+                onClick={() => selectProject(i)}
+                style={{ appearance: 'none', width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid var(--rule)', color: 'inherit', font: 'inherit', textAlign: 'left', padding: '14px 0', cursor: 'pointer', transition: 'all .18s', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}
                 onMouseEnter={e => { e.currentTarget.style.paddingLeft = '6px'; const n = e.currentTarget.querySelector('.sm-num'); if (n) n.style.color = 'var(--burg)' }}
                 onMouseLeave={e => { e.currentTarget.style.paddingLeft = '0'; const n = e.currentTarget.querySelector('.sm-num'); if (n) n.style.color = 'rgba(12,10,7,.12)' }}
               >
-                <div className="sm-num" style={{ fontFamily: 'var(--serif)', fontSize: '24px', fontWeight: 700, color: 'rgba(12,10,7,.12)', lineHeight: 1, flexShrink: 0, transition: 'color .18s' }}>
+                <span className="sm-num" style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '24px', fontWeight: 700, color: 'rgba(12,10,7,.12)', lineHeight: 1, flexShrink: 0, transition: 'color .18s' }}>
                   {String(i + 1).padStart(2, '0')}
-                </div>
-                <div style={{ flex: '1 1 auto', minWidth: 0 }}>
-                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '.18em', color: 'var(--burg)', fontWeight: 900, marginBottom: '4px' }}>{p.cat}</div>
-                  <div style={{ fontFamily: 'var(--serif)', fontSize: '16px', fontWeight: 700, lineHeight: 1.15, marginBottom: '4px' }}>{p.title}</div>
-                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, fontWeight: 500 }}>{p.desc}</div>
-                </div>
-                <div style={{ flex: '0 0 34%', minWidth: '140px', height: '120px', overflow: 'hidden', background: '#E2D9C2', border: '1px solid var(--rule)', flexShrink: 0 }}>
+                </span>
+                <span style={{ display: 'block', flex: '1 1 auto', minWidth: 0 }}>
+                  <span style={{ display: 'block', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '.18em', color: 'var(--burg)', fontWeight: 900, marginBottom: '4px' }}>{p.cat}</span>
+                  <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '16px', fontWeight: 700, lineHeight: 1.15, marginBottom: '4px' }}>{p.title}</span>
+                  <span style={{ display: 'block', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, fontWeight: 500 }}>{p.desc}</span>
+                </span>
+                <span style={{ display: 'block', flex: '0 0 34%', minWidth: '140px', height: '120px', overflow: 'hidden', background: '#E2D9C2', border: '1px solid var(--rule)', flexShrink: 0 }}>
                   <img src={p.img} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', objectPosition: 'center top' }} />
-                </div>
-              </div>
+                </span>
+              </button>
             )
           })}
         </div>
@@ -220,7 +228,9 @@ const goTo = (i) => {
 
           {/* Arrow kiri */}
           <button
-            onClick={() => goTo(carouselIdx === 0 ? PROJECTS.length - 1 : carouselIdx - 1)}
+            type="button"
+            aria-label="Previous alternative project"
+            onClick={() => goTo(carouselIdx - 1)}
             style={{
               position: 'absolute', left: '-8px', top: '50%', transform: 'translateY(-50%)',
               width: '32px', height: '52px', zIndex: 10,
@@ -232,55 +242,51 @@ const goTo = (i) => {
           
           {/* Card tunggal */}
           <div style={{ overflow: 'hidden', position: 'relative' }}>
-            <div
-              onClick={() => goTo(carouselIdx)}
+            <button
+              type="button"
+              aria-label={`Feature ${alternative.title} as the main project`}
+              onClick={() => selectProject(PROJECTS.indexOf(alternative))}
               style={{
-                width: '100%', cursor: 'pointer',
-                border: mainIdx === carouselIdx ? '2px solid var(--burg)' : '1px solid var(--rule)',
-                transform: phase === 'exit'
-                  ? `translateX(${slideDir * -100}%)`   // keluar ke kiri (dir=1) atau kanan (dir=-1)
-                  : phase === 'enter'
-                  ? `translateX(${slideDir * 100}%)`    // masuk dari kanan (dir=1) atau kiri (dir=-1)
-                  : 'translateX(0)',
-                opacity: phase === 'idle' ? 1 : 0,
-                transition: phase === 'enter' ? 'none' : 'transform .22s ease, opacity .22s ease',
-                transition: 'transform .25s ease, opacity .25s ease',
+                display: 'block', width: '100%', padding: 0, textAlign: 'left',
+                font: 'inherit', color: 'inherit', background: 'transparent',
+                cursor: 'pointer', border: '1px solid var(--rule)',
               }}
             >
-              <div style={{ width: '100%', height: '120px', overflow: 'hidden', position: 'relative', background: '#C4B480' }}>
+              <span style={{ display: 'block', width: '100%', height: '120px', overflow: 'hidden', position: 'relative', background: '#C4B480' }}>
                 <img
-                  src={PROJECTS[carouselIdx].img}
-                  alt={PROJECTS[carouselIdx].title}
+                  src={alternative.img}
+                  alt={alternative.title}
                   style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}
                 />
-                {mainIdx === carouselIdx && (
-                  <div style={{ position: 'absolute', inset: 0, background: 'rgba(139,26,26,.15)' }} />
-                )}
-                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'var(--ink)', color: 'var(--paper)', fontSize: '8px', textTransform: 'uppercase', letterSpacing: '.1em', padding: '3px 8px', fontWeight: 900 }}>
-                  {PROJECTS[carouselIdx].cap}
-                </div>
-              </div>
-              <div style={{ padding: '10px' }}>
-                <div style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '.1em', color: 'var(--burg)', fontWeight: 900, marginBottom: '3px' }}>
-                  {PROJECTS[carouselIdx].cat}
-                </div>
-                <div style={{ fontFamily: 'var(--serif)', fontSize: '13px', fontWeight: 700, lineHeight: 1.2, color: mainIdx === carouselIdx ? 'var(--burg)' : 'var(--ink)', marginBottom: '3px' }}>
-                  {PROJECTS[carouselIdx].title}
-                </div>
-                <div style={{ fontSize: '11px', color: 'var(--muted)', fontWeight: 400, lineHeight: 1.5 }}>
-                  {PROJECTS[carouselIdx].desc}
-                </div>
-              </div>
-            </div>
+                <span style={{ display: 'block', position: 'absolute', bottom: 0, left: 0, right: 0, background: 'var(--ink)', color: 'var(--paper)', fontSize: '8px', textTransform: 'uppercase', letterSpacing: '.1em', padding: '3px 8px', fontWeight: 900 }}>
+                  {alternative.cap}
+                </span>
+              </span>
+              <span style={{ display: 'block', padding: '10px' }}>
+                <span style={{ display: 'block', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '.1em', color: 'var(--burg)', fontWeight: 900, marginBottom: '3px' }}>
+                  {alternative.cat}
+                </span>
+                <span style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: '13px', fontWeight: 700, lineHeight: 1.2, color: 'var(--ink)', marginBottom: '3px' }}>
+                  {alternative.title}
+                </span>
+                <span style={{ display: 'block', fontSize: '11px', color: 'var(--muted)', fontWeight: 400, lineHeight: 1.5 }}>
+                  {alternative.desc}
+                </span>
+              </span>
+            </button>
           </div>
 
           {/* Dots indicator */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '6px', marginTop: '10px' }}>
-            {PROJECTS.map((_, i) => (
-              <div key={i}
+            {alternatives.map((project, i) => (
+              <button key={project.slug}
+                type="button"
+                aria-label={`Preview ${project.title}`}
+                aria-pressed={i === carouselIdx}
                 onClick={() => goTo(i)}
                 style={{
-                  width: i === carouselIdx ? '20px' : '6px', height: '6px',
+                  width: i === carouselIdx ? '20px' : '6px', minWidth: i === carouselIdx ? '20px' : '6px',
+                  height: '6px', padding: 0, border: 'none',
                   background: i === carouselIdx ? 'var(--burg)' : 'var(--rule)',
                   borderRadius: '3px', cursor: 'pointer', transition: 'all .2s',
                 }}
@@ -290,7 +296,9 @@ const goTo = (i) => {
 
           {/* Arrow kanan */}
           <button
-            onClick={() => goTo(carouselIdx === PROJECTS.length - 1 ? 0 : carouselIdx + 1)}
+            type="button"
+            aria-label="Next alternative project"
+            onClick={() => goTo(carouselIdx + 1)}
             style={{
               position: 'absolute', right: '-8px', top: '50%', transform: 'translateY(-50%)',
               width: '32px', height: '52px', zIndex: 10,
