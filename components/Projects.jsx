@@ -4,6 +4,16 @@ import Link from 'next/link'
 
 const PROJECTS = [
   {
+    slug: 'stockflow',
+    cap: 'StockFlow · Inventory & Order Management',
+    cat: 'Full-Stack Engineering · 2026',
+    title: 'StockFlow — Inventory & Order Management',
+    desc: 'A full-stack inventory and order management application for managing products, warehouses, inventory balances, stock movements, customers, and sales orders through a React frontend and REST API.',
+    metric: null,
+    tools: ['React', 'TypeScript', 'Express 5', 'PostgreSQL 18', 'Docker', 'JWT / RBAC'],
+    img: '/assets/projects/stockflow_inventory.png',
+  },
+  {
     slug: 'ecommerce-delivery-analysis',
     cap: 'E-Commerce Analysis · 2026',
     cat: 'Data Diagnostics · Apr 2026',
@@ -50,6 +60,7 @@ const heroStyle = {
   cursor: 'pointer', textDecoration: 'none', color: 'inherit',
   transition: 'background .2s',
 }
+
 
 function handleEnter(e) {
   e.currentTarget.style.background = 'var(--ink)'

@@ -16,6 +16,54 @@ const DASHBOARD_TABS = {
 
 const PROJECTS = [
   {
+    slug: 'stockflow',
+    cat: 'Full-Stack Engineering',
+    date: '2026',
+    title: 'StockFlow — Inventory & Order Management System',
+    github: 'https://github.com/zeineddinbachtiar/Stockflow',
+    live: 'https://stockflow-management.vercel.app',
+    apiDocs: 'https://stockflow-api-ruby.vercel.app/api/v1/docs',
+    overview: 'StockFlow is a full-stack inventory and order management application developed as a freelance software project. It brings product and category management, multi-warehouse inventory, stock movement history, customer records, and sales order workflows into one system. The application combines a React frontend with an Express 5 REST API and PostgreSQL persistence.',
+    tools: ['React 19', 'TypeScript', 'Vite', 'Express 5', 'PostgreSQL 18', 'TanStack Query', 'Zod', 'JWT / RBAC', 'Docker'],
+    metric: null,
+    images: [
+      '/assets/projects/stockflow_inventory.png',
+      '/assets/projects/stockflow_movement.png',
+      '/assets/projects/stockflow_dashboard.png',
+    ],
+    sections: [
+      {
+        heading: 'Inventory Model & Warehouse Operations',
+        body: [
+          'StockFlow maintains inventory balances at the product–warehouse level, allowing the same product to be tracked independently across multiple warehouses. Product and category records serve as master data, while inventory records maintain the corresponding stock quantities.',
+          'The Inventory Explorer brings these records into a unified view, with filters for warehouse, category, product, SKU/name search, and low-stock status.',
+        ],
+      },
+      {
+        heading: 'Inventory Transactions & Audit Trail',
+        body: [
+          'Stock receipts, issues, and adjustments update inventory balances together with their corresponding movement records within a database transaction. Both changes are committed as a single operation, preventing inventory updates from being recorded without an accompanying audit entry.',
+          'Stock validation prevents negative balances, while concurrent issue handling protects against overselling. Stock movement records are append-only and preserve the history of inventory operations.',
+        ],
+      },
+      {
+        heading: 'Order Lifecycle & Stock Control',
+        body: [
+          'StockFlow implements a three-state order workflow: DRAFT, CONFIRMED, and CANCELLED. Draft creation and updates do not deduct inventory. Confirmation triggers an atomic stock deduction, while cancellation of a confirmed order restores the previously deducted quantity. Cancelled orders cannot be modified or cancelled again.',
+          'Item prices are determined by the server and stored when an order is created or updated. Confirmation uses the stored order-item prices rather than recalculating them from current product prices.',
+        ],
+      },
+      {
+        heading: 'System Architecture & Quality Assurance',
+        body: [
+          'The backend uses a layered Express 5 and TypeScript architecture, separating routes, controllers, services, repositories, validators, and middleware. PostgreSQL 18 handles persistence, while Zod provides request validation and JWT-based authentication enforces role-based access for ADMIN, WAREHOUSE_STAFF, and SALES_STAFF.',
+          'The frontend is built with React 19, TypeScript, Vite, and TanStack Query, with feature-oriented API modules and reusable UI components.',
+          'Verification includes backend integration tests, frontend tests, and a Playwright full-stack smoke workflow covering the ADMIN order lifecycle. The current E2E coverage is limited to this workflow and does not represent a complete role-based test matrix.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'ecommerce-delivery-analysis',
     cat: 'Data Diagnostics',
     date: 'Apr 2026',
@@ -90,6 +138,7 @@ const tabStyle = (active) => ({
   cursor: 'pointer', transition: 'all .15s', letterSpacing: '.06em',
 })
 
+
 export async function getStaticPaths() {
   return {
     paths: PROJECTS.map(p => ({ params: { slug: p.slug } })),
@@ -153,23 +202,47 @@ export default function ProjectPage({ project }) {
               {project.tools.map(t => (
                 <div key={t} style={{ padding: '8px 0', borderBottom: '1px solid var(--rule)', fontSize: '13px', fontWeight: 500 }}>{t}</div>
               ))}
-              <a href={project.github} target="_blank" rel="noopener noreferrer" style={{
-                display: 'block', textAlign: 'center', background: 'var(--ink)', color: 'var(--paper)',
-                padding: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '.1em',
-                fontWeight: 900, marginTop: '14px', transition: 'background .18s',
-              }}
-                onMouseEnter={e => e.currentTarget.style.background = 'var(--burg)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'var(--ink)'}
-              >
-                View on GitHub →
-              </a>
+              {[
+                { label: 'View on GitHub', href: project.github },
+                ...(project.live ? [{ label: 'View Live App', href: project.live }] : []),
+                ...(project.apiDocs ? [{ label: 'API Documentation', href: project.apiDocs }] : []),
+              ].map((link, idx) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" style={{
+                  display: 'block', textAlign: 'center', background: idx === 0 ? 'var(--ink)' : 'transparent',
+                  color: idx === 0 ? 'var(--paper)' : 'var(--burg)',
+                  border: idx === 0 ? 'none' : '1.5px solid var(--burg)',
+                  padding: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '.1em',
+                  fontWeight: 900, marginTop: idx === 0 ? '14px' : '6px', transition: 'background .18s',
+                }}
+                  onMouseEnter={e => e.currentTarget.style.background = idx === 0 ? 'var(--burg)' : 'var(--rule)'}
+                  onMouseLeave={e => e.currentTarget.style.background = idx === 0 ? 'var(--ink)' : 'transparent'}
+                >
+                  {link.label} →
+                </a>
+              ))}
             </div>
           </div>
         </header>
 
         {/* Screenshots placeholder */}
         <div style={{ padding: '24px', borderBottom: '1px solid var(--rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-          {screenshots.map((src, idx) => (
+          {project.slug === 'stockflow' ? (
+            <>
+              <div style={{ gridColumn: '1 / -1', aspectRatio: '16/9', background: '#C4B480', position: 'relative', overflow: 'hidden' }}>
+                <img src={project.images[0]} alt={`${project.title} — Inventory Explorer`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', objectPosition: 'top center' }} />
+                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(12,10,7,.85)', color: 'var(--paper)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.1em', padding: '6px 10px', fontWeight: 900 }}>Inventory Explorer</div>
+              </div>
+              {[
+                { src: project.images[1], label: 'Stock Movement History' },
+                { src: project.images[2], label: 'Operations Dashboard' },
+              ].map(item => (
+                <div key={item.src} style={{ aspectRatio: '16/9', background: '#C4B480', position: 'relative', overflow: 'hidden' }}>
+                  <img src={item.src} alt={`${project.title} — ${item.label}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', objectPosition: 'top center' }} />
+                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(12,10,7,.85)', color: 'var(--paper)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.1em', padding: '6px 10px', fontWeight: 900 }}>{item.label}</div>
+                </div>
+              ))}
+            </>
+          ) : screenshots.map((src, idx) => (
             <div key={idx} style={{ aspectRatio: '16/9', background: '#C4B480', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
               {src ? (
                 <img src={src} alt={`${project.title} screenshot ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', objectPosition: 'center top' }} />
@@ -196,7 +269,15 @@ export default function ProjectPage({ project }) {
                 borderBottom: i < project.sections.length - 2 ? '1px solid var(--rule)' : 'none',
               }}>
                 <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '.18em', color: 'var(--burg)', fontWeight: 900, marginBottom: '10px' }}>{sec.heading}</div>
-                <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.8, fontWeight: 500, textAlign: 'justify' }}>{sec.body}</p>
+                {Array.isArray(sec.body) ? (
+                  <div style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.8, fontWeight: 500 }}>
+                    {sec.body.map((item, itemIdx) => (
+                      <p key={itemIdx} style={{ marginBottom: itemIdx < sec.body.length - 1 ? '12px' : '0' }}>{item}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.8, fontWeight: 500, textAlign: 'justify' }}>{sec.body}</p>
+                )}
               </div>
             ))}
           </div>
