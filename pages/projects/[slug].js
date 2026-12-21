@@ -69,31 +69,31 @@ const PROJECTS = [
     date: 'Apr 2026',
     title: 'E-Commerce Delivery & Satisfaction Analysis',
     github: 'https://github.com/zeineddinbachtiar/ecommerce-delivery-analysis',
-    overview: 'A full diagnostic study on an e-commerce platform\'s logistics and customer satisfaction data. The goal was to move beyond surface-level metrics and identify the root structural causes of late deliveries — pinpointing whether the problem was volume-driven, infrastructure-driven, or seller-driven.',
+    overview: 'A descriptive analysis of 113,314 orders from Brazil\'s Olist marketplace across 27 states and 71 product categories. The study compares delivery-delay patterns with customer review scores and regional late-delivery rates without treating those comparisons as proof of a single cause.',
     tools: ['Python', 'Pandas', 'Matplotlib', 'Seaborn', 'Power BI', 'DAX'],
-    metric: 'AL state: 20.88% late rate vs 6.58% national average — 3.2× above baseline.',
+    metric: 'Alagoas: 20.88% late-delivery rate vs 6.58% national average (about 3.2×).',
     images: ['/assets/projects/commerce_1.png', '/assets/projects/commerce_2.png'],
     sections: [
       { heading: 'Problem Statement', body: 'The platform was experiencing elevated customer dissatisfaction scores without a clear understanding of which operational factors were most responsible. Late deliveries were known to be correlated, but the regional and categorical distribution had not been studied systematically.' },
-      { heading: 'Methodology', body: 'End-to-end EDA on 113,000+ order records spanning 27 Brazilian states and 71 product categories. Correlation analysis quantified the satisfaction impact of delays — on-time orders averaged 4.2/5 vs 1.8/5 for delays over 7 days.' },
-      { heading: 'Key Findings', body: 'Northeast Brazil emerged as the primary operational risk zone. AL state recorded a 20.88% late delivery rate — more than 3× the national average of 6.58%. Determined to be infrastructure failure, not a volume issue.' },
-      { heading: 'Recommendations', body: '5 structured recommendations: regional warehouse expansion targeting <10% late rate, automated seller performance scorecards, proactive notifications for at-risk orders, heavy-item SLAs, and monthly regional latency dashboards.' },
+      { heading: 'Methodology', body: 'Exploratory analysis of 113,314 orders across 27 Brazilian states and 71 product categories. Delivery-delay categories were compared with review scores: on-time orders averaged 4.2/5, while deliveries delayed more than seven days averaged 1.8/5.' },
+      { heading: 'Key Findings', body: 'The findings point to regional logistics constraints rather than order volume alone. Alagoas recorded a 20.88% late-delivery rate, more than three times the national average of 6.58%. These descriptive comparisons identify regional risk patterns but do not establish infrastructure as the sole cause.' },
+      { heading: 'Recommendations', body: 'Analytical recommendations include regional warehouse expansion with a below-10% late-rate target, seller performance scorecards, proactive notifications for at-risk orders, heavy-item delivery SLAs, and monthly regional delivery dashboards. These are proposed actions, not implemented outcomes.' },
     ],
   },
   {
     slug: 'ev-market-dashboard',
     cat: 'Market Intelligence',
     date: 'Apr 2026',
-    title: 'Global EV Market Dashboard Architecture',
+    title: 'Electric Vehicle Market Analysis & Dashboard',
     github: 'https://github.com/zeineddinbachtiar/EV_Market_Dashboard',
-    overview: 'A market intelligence project studying EV adoption trends across France, India, Netherlands, and the United Kingdom from 2019 to 2023. The objective was to surface macro growth patterns, identify dominant players, and understand how external factors like fuel prices correlate with adoption velocity.',
+    overview: 'A market analysis of country-level EV adoption in France, India, the Netherlands, and the United Kingdom from 2019 to 2023. A separate brand dataset records BYD, Tesla, and VW sales in China, Norway, Germany, and the United States; these brand records cover different markets from the country-level analysis.',
     tools: ['Python', 'Pandas', 'Power BI', 'DAX'],
-    metric: 'BYD volume dominance: 13M+ units vs Tesla\'s 2M+. India fastest-growing at 120% CAGR.',
+    metric: 'India recorded a 120.99% CAGR and 4.70% market share in the country-level dataset.',
     images: ['/assets/projects/ev_market_1.png', '/assets/projects/ev_market_02.png'],
     sections: [
-      { heading: 'Scope & Data', body: 'Dataset covered EV unit sales, market share, and fuel price indices across 4 countries over 5 years. Python and Pandas were used for cleaning and transformation; Power BI with DAX for the final interactive dashboard.' },
-      { heading: 'Key Findings', body: 'India emerged as the fastest-growing EV market with a 120% CAGR — despite holding only 4.7% total market share. BYD demonstrated clear volume dominance at 13M+ cumulative units versus Tesla\'s 2M+.' },
-      { heading: 'Dashboard Architecture', body: 'The Power BI dashboard was structured across 3 pages: Global Overview with market size and CAGR comparison; Brand Benchmarking with BYD vs Tesla vs VW; and Macro Correlation with fuel price index overlaid against adoption curves.' },
+      { heading: 'Scope & Data', body: 'The country-level EV adoption dataset covers France, India, the Netherlands, and the United Kingdom from 2019 to 2023. A separate brand dataset contains records for China, Norway, Germany, and the United States; it is not the same four-country dataset. Python and Pandas were used for analysis, with Power BI and DAX for the dashboard.' },
+      { heading: 'Key Findings', body: 'India recorded a 120.99% CAGR while accounting for 4.70% of the country-level dataset\'s market share. In the separate brand dataset, BYD\'s recorded China total was approximately 12.70M units, compared with 1.70M for Tesla in China. Tesla\'s U.S. records contributed another 4.29M units.' },
+      { heading: 'Dashboard Pages', body: 'The Power BI report presents an Executive Summary, Sales Trend Analysis, Market Intelligence, and Brand Performance. Country-level market analysis is distinct from the separate brand comparison dataset.' },
     ],
   },
   {
@@ -101,15 +101,18 @@ const PROJECTS = [
     cat: 'IoT Engineering',
     date: 'Feb – May 2025',
     title: 'IoT Machine Life Monitoring System (Thesis)',
-    github: 'https://github.com/zeineddinbachtiar',
-    overview: 'Final thesis project — a full-stack IoT system designed to monitor the operational lifespan of industrial lathe machines. The system counts shaft revolutions via Hall effect sensors on an ESP32, transmits data via MQTT, stores it in MongoDB, and visualises real-time and historical data on a Next.js web dashboard.',
-    tools: ['ESP32', 'Next.js', 'React.js', 'Express.js', 'MongoDB'],
+    sourceLinks: [
+      { label: 'Frontend Source', href: 'https://github.com/zeineddinbachtiar/Dashboard_Monitoring_Frontend' },
+      { label: 'Backend Source', href: 'https://github.com/zeineddinbachtiar/Dashboard_Monitoring_Backend' },
+    ],
+    overview: 'A lathe-machine monitoring system that uses an ESP32 microcontroller and Omron E3Z-D61 sensor to count shaft revolutions. Machine readings are sent over Wi-Fi via WebSocket to a Next.js / React dashboard backed by an Express.js backend and MongoDB.',
+    tools: ['ESP32', 'Omron E3Z-D61', 'WebSocket', 'Wi-Fi', 'Next.js', 'React', 'Express.js', 'MongoDB'],
     metric: null,
     images: ['/assets/projects/thesis_1.png', '/assets/projects/thesis_2.jpg'],
     sections: [
-      { heading: 'System Architecture', body: 'Hardware layer: ESP32 microcontroller + Hall effect sensor attached to the lathe shaft. Communication: MQTT protocol over WiFi. Backend: Express.js REST API connected to MongoDB Atlas. Frontend: Next.js + React.js dashboard with live chart updates via polling.' },
-      { heading: 'Technical Challenges', body: 'Key challenges included debouncing sensor noise at high RPM, handling MQTT packet loss without data gaps, and designing a MongoDB schema efficient for time-series queries.' },
-      { heading: 'Outcome', body: 'The system successfully tracked live machine revolutions and projected remaining useful life based on manufacturer-specified rotation thresholds — replacing the previous manual logbook system.' },
+      { heading: 'System Architecture', body: 'An ESP32 microcontroller reads shaft revolutions using an Omron E3Z-D61 sensor and sends machine readings over Wi-Fi via WebSocket. The Express.js backend stores readings in MongoDB and broadcasts updates to a Next.js / React dashboard.' },
+      { heading: 'Technical Challenges', body: 'An implementation challenge was coordinating incoming readings with dashboard updates: the backend validates WebSocket messages, persists the readings to MongoDB, and broadcasts machine-status updates to connected dashboard clients.' },
+      { heading: 'Outcome', body: 'The dashboard presents live and historical machine readings, including RPM and operating time, along with machine statistics.' },
     ],
   },
   {
@@ -117,14 +120,17 @@ const PROJECTS = [
     cat: 'Data Automation',
     date: 'Jun – Aug 2024',
     title: 'Google Maps Review Crawler',
-    github: 'https://github.com/zeineddinbachtiar',
-    overview: 'A data collection and analysis pipeline built to extract Google Maps reviews from 5 major malls in Surabaya, enabling competitive sentiment analysis and behavioural insight extraction.',
+    github: 'https://github.com/zeineddinbachtiar/Crawling_Google_Maps',
+    overview: 'A data collection and analysis pipeline built to extract Google Maps reviews from five major malls in Surabaya. The project collected and analyzed 1,000+ reviews using Python-based scraping and text-processing workflows. The public repository contains selected sample records from the broader working dataset.',
     tools: ['Python', 'Selenium', 'Pandas', 'ChromeDriver', 'CSV'],
     metric: null,
     images: ['/assets/projects/google_maps.png', '/assets/projects/google_maps_2.png'],
     sections: [
-      { heading: 'How It Works', body: 'Selenium + ChromeDriver automates browser interaction to scroll and load Google Maps review panels, extracting reviewer name, rating, date, and review text. Pandas handles cleaning, deduplication, and basic NLP preprocessing.' },
-      { heading: 'Findings', body: 'Across 1,000+ reviews from 5 malls, parking availability and cleanliness were the top positive sentiment drivers; queue length and staff responsiveness were the primary negative drivers.' },
+      { heading: 'How It Works', body: 'Python scripts use Selenium and ChromeDriver to load and scroll Google Maps review panels, collect reviewer names and review text, then clean, deduplicate, and process review text for sentiment analysis.' },
+      { heading: 'Findings', body: [
+        'Across 1,000+ reviews from five major malls in Surabaya, parking availability and cleanliness frequently appeared in positive feedback; queue length and staff responsiveness appeared among recurring negative feedback.',
+        'The public repository contains selected sample records; the complete working dataset is not published.',
+      ] },
     ],
   },
 ]
@@ -165,6 +171,7 @@ export default function ProjectPage({ project }) {
   const next = PROJECTS[nextIdx]
 
   const screenshots = project.images && project.images.length > 0 ? project.images : [null, null]
+  const sourceLinks = project.sourceLinks || [{ label: 'View on GitHub', href: project.github }]
 
   return (
     <>
@@ -203,7 +210,7 @@ export default function ProjectPage({ project }) {
                 <div key={t} style={{ padding: '8px 0', borderBottom: '1px solid var(--rule)', fontSize: '13px', fontWeight: 500 }}>{t}</div>
               ))}
               {[
-                { label: 'View on GitHub', href: project.github },
+                ...sourceLinks,
                 ...(project.live ? [{ label: 'View Live App', href: project.live }] : []),
                 ...(project.apiDocs ? [{ label: 'API Documentation', href: project.apiDocs }] : []),
               ].map((link, idx) => (
