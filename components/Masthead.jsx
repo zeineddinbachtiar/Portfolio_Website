@@ -4,44 +4,18 @@ export default function Masthead() {
       background: 'var(--paper)',
       borderBottom: '3px solid var(--ink)',
       overflow: 'hidden',
-      marginTop: '52px',
+      marginTop: '32px',
     }}>
 
-      {/* Top metadata strip */}
-      <div className="mstrip" style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1px 1fr 1px 1fr 1px 1fr',
-        borderBottom: '1px solid var(--ink)',
-      }}>
-        <div style={{ padding: '5px 12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--muted)', fontWeight: 700, display: 'flex', alignItems: 'center' }}>
-          Surabaya, ID · Q2 2026
-        </div>
-        <div style={{ background: 'var(--ink)', width: '1px' }} />
-        <div style={{ padding: '5px 12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--muted)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          Computer Engineering · ITS Surabaya
-        </div>
-        <div style={{ background: 'var(--ink)', width: '1px' }} />
-        <div style={{ padding: '5px 12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--muted)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ background: 'var(--burg)', color: '#F5EAEA', padding: '2px 10px', fontSize: '9.5px', letterSpacing: '.1em' }}>Open to Opportunities</span>
-        </div>
-        <div style={{ background: 'var(--ink)', width: '1px' }} />
-        <div style={{ padding: '5px 12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--muted)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-          Business Ops & Data Analytics
-        </div>
-      </div>
-
       {/* Nameplate overlapping photo */}
-      <div className="masthead-overlap" style={{ position: 'relative', borderBottom: '1px solid var(--rule)', height: 'clamp(360px,32vw,560px)', overflow: 'hidden' }}>
+      <div className="masthead-overlap" style={{ position: 'relative', borderBottom: '1px solid var(--rule)', height: 'clamp(420px,40vw,680px)', overflow: 'hidden' }}>
 
-        <div className="masthead-textblock" style={{ position: 'relative', zIndex: 2, maxWidth: '58%', height: '100%', padding: '26px 24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <div style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.22em', color: 'var(--burg)', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ display: 'block', width: '16px', height: '1px', background: 'var(--burg)' }} />
-            Portfolio — Edition Q2 2026
-          </div>
+        <div className="masthead-textblock" style={{ position: 'relative', zIndex: 2, maxWidth: '58%', height: '100%', padding: 'clamp(48px,7vw,60px) 24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          
 
           <div style={{ fontFamily: 'var(--serif)', fontWeight: 700, lineHeight: .86, letterSpacing: '-.03em' }}>
             <span style={{ fontSize: 'clamp(38px,7vw,185px)', display: 'block', color: 'var(--burg)', textTransform: 'uppercase' }}>Zeineddin</span>
-            <span className="masthead-name-line2" style={{ fontSize: 'clamp(34px,6vw,158px)', display: 'block', fontStyle: 'italic', textAlign: 'right' }}>
+            <span className="masthead-name-line2" style={{ fontSize: 'clamp(34px,6vw,128px)', display: 'block', fontStyle: 'italic', textAlign: 'right' }}>
               Ahmad Bachtiar
             </span>
           </div>
@@ -75,29 +49,21 @@ export default function Masthead() {
           <img
             src="/assets/pic_masthead.jpg"
             alt="Zeineddin Ahmad Bachtiar"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', filter: 'grayscale(1) contrast(1.05)' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 12%', filter: 'grayscale(1) contrast(1.05)' }}
           />
         </div>
       </div>
 
-      {/* Data box — stats + status, asymmetric */}
-      <div className="masthead-databox" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)' }}>
-        {[
-          { n: '3.34', l: 'GPA / 4.00' },
-          { n: '3',    l: 'Work Experiences' },
-          { n: '17',   l: 'Certifications' },
-          { n: '4',    l: 'Projects' },
-        ].map((stat, i) => (
-          <div key={i} className="masthead-stat" style={{ padding: '16px 18px', borderRight: i < 3 ? '1px solid var(--rule)' : 'none', borderBottom: '1px solid var(--rule)' }}>
-            <div style={{ fontFamily: 'var(--serif)', fontSize: '26px', fontWeight: 700, color: i === 0 ? 'var(--burg)' : 'var(--ink)', lineHeight: 1 }}>{stat.n}</div>
-            <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '.1em', color: 'var(--muted)', fontWeight: 700, marginTop: '4px' }}>{stat.l}</div>
-          </div>
-        ))}
-
+      {/* Data box — Education+GPA, Based In, Status — 3 boxes */}
+      <div className="masthead-databox" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)' }}>
         <div className="masthead-stat" style={{ padding: '16px 18px', borderRight: '1px solid var(--rule)' }}>
           <div style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--burg)', marginBottom: '4px' }}>Education</div>
           <div style={{ fontFamily: 'var(--serif)', fontSize: '14px', fontWeight: 700 }}>Institut Teknologi Sepuluh Nopember</div>
           <div style={{ fontSize: '14px', color: 'var(--muted)', marginTop: '2px', fontWeight: 500 }}>B.Eng Computer Engineering · 2025</div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginTop: '8px' }}>
+            <span style={{ fontFamily: 'var(--serif)', fontSize: '20px', fontWeight: 700, color: 'var(--burg)' }}>3.34</span>
+            <span style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 600 }}>GPA / 4.00</span>
+          </div>
         </div>
 
         <div className="masthead-stat" style={{ padding: '16px 18px', borderRight: '1px solid var(--rule)' }}>
@@ -106,7 +72,7 @@ export default function Masthead() {
           <div style={{ fontSize: '14px', color: 'var(--muted)', marginTop: '2px', fontWeight: 500 }}>+62 812 3386 2025</div>
         </div>
 
-        <div className="masthead-status" style={{ gridColumn: 'span 2', background: 'var(--ink)', color: 'var(--paper)', padding: '16px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="masthead-status" style={{ background: 'var(--ink)', color: 'var(--paper)', padding: '16px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.1em' }}>
             <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#97C459', display: 'inline-block', flexShrink: 0 }} />
             Open to Opportunities
