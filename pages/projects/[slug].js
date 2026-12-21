@@ -73,6 +73,7 @@ const PROJECTS = [
     tools: ['Python', 'Pandas', 'Matplotlib', 'Seaborn', 'Power BI', 'DAX'],
     metric: 'Alagoas: 20.88% late-delivery rate vs 6.58% national average (about 3.2×).',
     images: ['/assets/projects/commerce_1.png', '/assets/projects/commerce_2.png'],
+    imageCaptions: ['Delay Deep Dive', 'Geographic Analysis'],
     sections: [
       { heading: 'Problem Statement', body: 'The platform was experiencing elevated customer dissatisfaction scores without a clear understanding of which operational factors were most responsible. Late deliveries were known to be correlated, but the regional and categorical distribution had not been studied systematically.' },
       { heading: 'Methodology', body: 'Exploratory analysis of 113,314 orders across 27 Brazilian states and 71 product categories. Delivery-delay categories were compared with review scores: on-time orders averaged 4.2/5, while deliveries delayed more than seven days averaged 1.8/5.' },
@@ -90,6 +91,7 @@ const PROJECTS = [
     tools: ['Python', 'Pandas', 'Power BI', 'DAX'],
     metric: 'India recorded a 120.99% CAGR and 4.70% market share in the country-level dataset.',
     images: ['/assets/projects/ev_market_1.png', '/assets/projects/ev_market_02.png'],
+    imageCaptions: ['Executive Summary', 'Market Intelligence'],
     sections: [
       { heading: 'Scope & Data', body: 'The country-level EV adoption dataset covers France, India, the Netherlands, and the United Kingdom from 2019 to 2023. A separate brand dataset contains records for China, Norway, Germany, and the United States; it is not the same four-country dataset. Python and Pandas were used for analysis, with Power BI and DAX for the dashboard.' },
       { heading: 'Key Findings', body: 'India recorded a 120.99% CAGR while accounting for 4.70% of the country-level dataset\'s market share. In the separate brand dataset, BYD\'s recorded China total was approximately 12.70M units, compared with 1.70M for Tesla in China. Tesla\'s U.S. records contributed another 4.29M units.' },
@@ -109,6 +111,7 @@ const PROJECTS = [
     tools: ['ESP32', 'Omron E3Z-D61', 'WebSocket', 'Wi-Fi', 'Next.js', 'React', 'Express.js', 'MongoDB'],
     metric: null,
     images: ['/assets/projects/thesis_1.png', '/assets/projects/thesis_2.jpg'],
+    imageCaptions: ['Machine Usage Monitoring Dashboard', 'Lathe Machine Setup'],
     sections: [
       { heading: 'System Architecture', body: 'An ESP32 microcontroller reads shaft revolutions using an Omron E3Z-D61 sensor and sends machine readings over Wi-Fi via WebSocket. The Express.js backend stores readings in MongoDB and broadcasts updates to a Next.js / React dashboard.' },
       { heading: 'Technical Challenges', body: 'An implementation challenge was coordinating incoming readings with dashboard updates: the backend validates WebSocket messages, persists the readings to MongoDB, and broadcasts machine-status updates to connected dashboard clients.' },
@@ -125,6 +128,7 @@ const PROJECTS = [
     tools: ['Python', 'Selenium', 'Pandas', 'ChromeDriver', 'CSV'],
     metric: null,
     images: ['/assets/projects/google_maps.png', '/assets/projects/google_maps_2.png'],
+    imageCaptions: ['Google Maps Review Interface', 'Sample Review Dataset'],
     sections: [
       { heading: 'How It Works', body: 'Python scripts use Selenium and ChromeDriver to load and scroll Google Maps review panels, collect reviewer names and review text, then clean, deduplicate, and process review text for sentiment analysis.' },
       { heading: 'Findings', body: [
@@ -231,7 +235,7 @@ export default function ProjectPage({ project }) {
           </div>
         </header>
 
-        {/* Screenshots placeholder */}
+        {/* Project gallery */}
         <div className={project.slug === 'stockflow' ? 'project-gallery stockflow-gallery' : 'project-gallery'} style={{ padding: '24px', borderBottom: '1px solid var(--rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
           {project.slug === 'stockflow' ? (
             <>
@@ -250,21 +254,22 @@ export default function ProjectPage({ project }) {
                 </figure>
               ))}
             </>
-          ) : screenshots.map((src, idx) => (
-            <div key={idx} style={{ aspectRatio: '16/9', background: '#C4B480', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
-              {src ? (
-                <img src={src} alt={`${project.title} screenshot ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', objectPosition: 'center top' }} />
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px' }}>
-                  <div style={{ width: '22px', height: '22px', border: '1.5px solid #8A7A50', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', color: '#8A7A50' }}>+</div>
-                  <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '.12em', color: '#8A7A50', fontWeight: 700 }}>Screenshot {idx + 1}</div>
-                </div>
-              )}
-              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(12,10,7,.85)', color: 'var(--paper)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.1em', padding: '6px 10px', fontWeight: 900 }}>
-                {project.title} · {project.date}
-              </div>
-            </div>
-          ))}
+          ) : (
+            <>
+              <h2 className="gallery-heading">Project Visuals</h2>
+              {screenshots.map((src, idx) => (
+                <figure className="project-gallery-figure" key={src || idx}>
+                  {src && (
+                    <img
+                      src={src}
+                      alt={`${project.title} — ${project.imageCaptions[idx]}`}
+                    />
+                  )}
+                  <figcaption>{project.imageCaptions[idx]}</figcaption>
+                </figure>
+              ))}
+            </>
+          )}
         </div>
 
         {/* Content sections */}
@@ -369,7 +374,7 @@ export default function ProjectPage({ project }) {
           gap: 12px 16px !important;
         }
 
-        .gallery-heading {
+        .project-gallery .gallery-heading {
           grid-column: 1 / -1;
           margin: 0 0 4px;
           color: var(--burg);
@@ -378,6 +383,33 @@ export default function ProjectPage({ project }) {
           font-weight: 900;
           letter-spacing: .18em;
           line-height: 1.4;
+          text-transform: uppercase;
+        }
+
+        .project-gallery:not(.stockflow-gallery) {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 16px;
+        }
+
+        .project-gallery-figure {
+          min-width: 0;
+          margin: 0;
+        }
+
+        .project-gallery-figure img {
+          display: block;
+          width: 100%;
+          height: auto;
+          border: 1px solid var(--rule);
+        }
+
+        .project-gallery-figure figcaption {
+          padding-top: 7px;
+          color: var(--ink);
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: .1em;
+          line-height: 1.5;
           text-transform: uppercase;
         }
 
@@ -497,6 +529,10 @@ export default function ProjectPage({ project }) {
             grid-column: auto;
           }
 
+          .project-gallery:not(.stockflow-gallery) {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          }
+
           .project-case-study-grid {
             grid-template-columns: minmax(0, 1fr) !important;
           }
@@ -517,6 +553,12 @@ export default function ProjectPage({ project }) {
 
           .project-navigation-title {
             font-size: 14px;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .project-gallery:not(.stockflow-gallery) {
+            grid-template-columns: minmax(0, 1fr) !important;
           }
         }
       `}</style>
