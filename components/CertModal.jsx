@@ -1,11 +1,84 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 export default function CertModal({ cert, onClose }) {
+  const dialogRef = useRef(null)
+  const closeButtonRef = useRef(null)
+  const previouslyFocusedRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+  const isOpen = Boolean(cert)
+
+  onCloseRef.current = onClose
+
   useEffect(() => {
-    const handler = (e) => { if (e.key === 'Escape') onClose() }
-    document.addEventListener('keydown', handler)
-    return () => document.removeEventListener('keydown', handler)
-  }, [onClose])
+    if (!isOpen) return undefined
+
+    previouslyFocusedRef.current = document.activeElement
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
+
+    const getFocusableElements = () => {
+      const focusableElements = dialogRef.current?.querySelectorAll(
+        'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
+      )
+
+      return Array.from(focusableElements || []).filter(
+        element => element.getClientRects().length > 0
+      )
+    }
+
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') {
+        onCloseRef.current()
+        return
+      }
+
+      if (event.key !== 'Tab') return
+
+      const focusableElements = getFocusableElements()
+      if (!focusableElements.length) {
+        event.preventDefault()
+        dialogRef.current?.focus()
+        return
+      }
+
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+      const activeElement = document.activeElement
+
+      if (!dialogRef.current?.contains(activeElement)) {
+        event.preventDefault()
+        ;(event.shiftKey ? lastElement : firstElement).focus()
+      } else if (event.shiftKey && activeElement === firstElement) {
+        event.preventDefault()
+        lastElement.focus()
+      } else if (!event.shiftKey && activeElement === lastElement) {
+        event.preventDefault()
+        firstElement.focus()
+      }
+    }
+
+    const handleFocusIn = event => {
+      if (!dialogRef.current?.contains(event.target)) {
+        const focusableElements = getFocusableElements()
+        ;(focusableElements[0] || dialogRef.current)?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('focusin', handleFocusIn)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('focusin', handleFocusIn)
+      document.body.style.overflow = previousOverflow
+
+      const previouslyFocused = previouslyFocusedRef.current
+      if (previouslyFocused && document.contains(previouslyFocused)) {
+        previouslyFocused.focus()
+      }
+    }
+  }, [isOpen])
 
   if (!cert) return null
 
@@ -20,6 +93,11 @@ export default function CertModal({ cert, onClose }) {
       }}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cert-modal-title"
+        tabIndex={-1}
         onClick={e => e.stopPropagation()}
         style={{
           background: '#fff', width: '100%', maxWidth: '720px',
@@ -41,13 +119,14 @@ export default function CertModal({ cert, onClose }) {
               <rect x="2" y="1" width="10" height="14" rx="1" stroke="var(--ink)" strokeWidth="1.2"/>
               <path d="M5 5h6M5 8h6M5 11h4" stroke="var(--ink)" strokeWidth="1" strokeLinecap="round"/>
             </svg>
-            <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--ink)' }}>{cert.name}</span>
+            <h2 id="cert-modal-title" style={{ fontSize: '12px', fontWeight: 500, color: 'var(--ink)', margin: 0 }}>{cert.name}</h2>
             <span style={{ fontSize: '11px', color: 'var(--muted)' }}>· {cert.issuer}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <a
               href={cert.file || '#'}
               download={cert.file ? cert.file.split('/').pop() : undefined}
+              aria-label={`Download certificate: ${cert.name}`}
               style={{
                 display: 'flex', alignItems: 'center', gap: '6px',
                 padding: '5px 14px', fontSize: '11px', fontWeight: 700,
@@ -61,7 +140,7 @@ export default function CertModal({ cert, onClose }) {
             >
               ↓ Download
             </a>
-            <button onClick={onClose} style={{
+            <button ref={closeButtonRef} onClick={onClose} aria-label={`Close certificate preview for ${cert.name}`} style={{
               width: '30px', height: '30px', display: 'flex', alignItems: 'center',
               justifyContent: 'center', background: 'none', border: 'none',
               cursor: 'pointer', fontSize: '18px', color: 'var(--muted)',
@@ -81,7 +160,7 @@ export default function CertModal({ cert, onClose }) {
         }}>
           {cert.file ? (
             cert.file.toLowerCase().endsWith('.pdf')
-              ? <iframe src={cert.file} style={{ width: '100%', height: '520px', border: 'none' }} />
+              ? <iframe src={cert.file} title={`Certificate preview: ${cert.name}`} style={{ width: '100%', height: '520px', border: 'none' }} />
               : <img src={cert.file} alt={cert.name} style={{ maxWidth: '100%', maxHeight: '520px', objectFit: 'contain', boxShadow: '0 2px 16px rgba(0,0,0,.3)' }} />
           ) : (
             /* Placeholder — styled certificate card */
@@ -145,7 +224,7 @@ export default function CertModal({ cert, onClose }) {
           alignItems: 'center', flexShrink: 0,
         }}>
           <span style={{ fontSize: '11px', color: 'var(--muted)' }}>{cert.issuer} · {cert.year}</span>
-          <button onClick={onClose} style={{
+          <button onClick={onClose} aria-label={`Close certificate preview for ${cert.name}`} style={{
             padding: '5px 14px', fontSize: '11px', fontWeight: 700,
             textTransform: 'uppercase', letterSpacing: '.08em',
             background: 'transparent', color: 'var(--ink)',
