@@ -1,15 +1,27 @@
 const EXPERIENCE = [
   {
+    period: 'Apr 2026 — Present',
+    location: 'Sidoarjo, Indonesia',
+    role: 'Freelancer',
+    org: 'Independent Projects · Automation, Web & Data',
+    points: [
+      'Design and develop StockFlow, a full-stack inventory and order management application built with Express 5, TypeScript, and PostgreSQL, covering products, categories, warehouses, inventory, stock movements, customers, and orders',
+      'Develop n8n workflow automations and websites based on project requirements',
+      'Build Python programs for data cleaning, transformation, and analysis',
+      'Develop Python-based audio signal-processing programs',
+    ],
+  },
+  {
     period: 'Dec 2025 — Mar 2026',
     location: 'Batu, Indonesia',
     role: 'Executive Assistant',
-    org: 'Turnkey Inside · Fintech & Ops',
+    org: 'Turnkey Inside · FinTech & Operations',
     points: [
-      'Analysed 5 proprietary trading firms across 10+ criteria; ranked recommendation adopted by management for strategic partnership decisions',
-      'Built consolidated daily P/L tracking dashboard in Excel aggregating results across multiple traders and platforms',
-      'Documented 10+ operational workflows across 6 process areas, standardising daily operations across 4 divisions',
-      'Evaluated 5+ vendor proposals; developed 10+ onboarding modules replacing ad-hoc processes',
-      'Tracked milestones across 5+ concurrent vendor projects, managing timelines and escalating blockers',
+      'Compared 5 proprietary trading firms across 10+ criteria, including payout rules, profit splits, drawdown limits, penalties, and restricted countries; prepared a ranked recommendation report',
+      'Built an Excel daily P/L dashboard consolidating trader results across multiple trading platforms',
+      'Documented 10+ operational workflows across 6 process areas and trained operational team members on updated procedures',
+      'Evaluated 5+ vendors and tracked milestones across 5+ concurrent projects',
+      'Supported operational execution across finance, support, product, and business functions',
     ],
   },
   {
@@ -18,19 +30,18 @@ const EXPERIENCE = [
     role: 'Laboratory Assistant',
     org: 'ITS · Multimedia & IoT Laboratory',
     points: [
-      'Managed lab sessions for 40+ engineering students per semester across embedded systems, IoT, and machine learning',
-      'Mentored student cohorts end-to-end from hardware staging to cloud integration',
+      'Facilitated practical sessions for 40+ engineering students per semester in embedded systems, IoT, and machine learning',
+      'Guided students through hardware-to-cloud integration during practical projects',
     ],
   },
   {
     period: 'Feb 2024 — Jun 2024',
     location: 'Jakarta, Indonesia',
-    role: 'Intern — Business Development',
+    role: 'Business Development Intern',
     org: 'PT Satkomindo Mediyasa',
     points: [
-      'Market & regulatory research for IoT and automation; pilot agreements with 2 major industry partners',
-      'Contributed to proposals and presentations resulting in pilot agreements with 2 major industry partners',
-      'Built remote IoT monitoring dashboard for 200+ deployed devices across Indonesia',
+      'Conducted market and regulatory research related to IoT and industrial automation',
+      'Built a remote monitoring dashboard for 200+ IoT devices deployed across Indonesia',
     ],
   },
 ]
@@ -53,7 +64,7 @@ export default function Experience() {
           <span style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 500 }}>Professional track record</span>
         </div>
         <div className="exp-header-date" style={{ borderLeft: '1px solid var(--ink)', padding: '0 0 0 20px', fontSize: '12.5px', textTransform: 'uppercase', letterSpacing: '.18em', color: 'var(--muted)', fontWeight: 700, display: 'flex', alignItems: 'center', height: '100%' }}>
-          2024 — 2026
+          2024 — PRESENT
         </div>
       </div>
 
