@@ -1,34 +1,87 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Zeineddin Ahmad Bachtiar — Portfolio
+Personal portfolio website showcasing selected work across software engineering, data analytics, IoT systems, and business operations.
+
+**Live Website:** [https://zeineddin-bachtiar.vercel.app](https://zeineddin-bachtiar.vercel.app)
+
+## Overview
+The portfolio brings together professional experience, technical skills, leadership experience, and selected project case studies.
+
+It includes dedicated project detail pages, application screenshots, source-code links, and interactive dashboards for selected data analysis projects.
+
+## Featured Projects
+
+- **StockFlow** — Full-stack inventory and order management system built with React, TypeScript, Express, and PostgreSQL.
+- **E-Commerce Delivery & Satisfaction Analysis** — Descriptive analysis of 113,314 orders from Brazil's Olist marketplace.
+- **Electric Vehicle Market Analysis** — Country-level EV adoption analysis and interactive dashboard covering 2019–2023.
+- **IoT Machine Life Monitoring System** — ESP32-based machine monitoring solution using an Omron sensor and a web dashboard.
+- **Google Maps Review Crawler** — Python-based review collection and sentiment analysis covering five major malls in Surabaya.
+
+## Technology Stack
+
+- **Framework:** Next.js 12 (Pages Router), React 18
+- **Languages:** JavaScript
+- **Styling:** Tailwind CSS 3, CSS, inline styling
+- **Visualization:** Chart.js
+- **Icons:** React Icons
+- **Package Manager:** pnpm
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
+- Node.js
+- pnpm
+
+### Installation
+Clone the repository and install its dependencies:
+
+```
+git clone https://github.com/zeineddinbachtiar/Portfolio_Website.git
+cd Portfolio_Website
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Development
+Start the local development server:
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+```
+pnpm dev
+```
+Open [http://localhost:3000](http://localhost:3000) to view the website.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Available Scripts
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Run Next.js ESLint checks |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+components/
+  dashboard/       Interactive project dashboards
+  ...              Homepage sections and reusable components
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+pages/
+  projects/
+    [slug].js      Dynamic project detail pages
+  ...              Next.js pages and routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+public/
+  assets/          Images and project visuals
 
-## Deploy on Vercel
+styles/
+  globals.css      Global styles
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
+The portfolio is deployed on Vercel. The application uses the standard Next.js build process.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Production build command:
+
+```
+pnpm build
+```
