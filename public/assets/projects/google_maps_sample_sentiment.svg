@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Sentiment Labels in Selected Public Samples</title>
+  <desc id="chart-desc">A 100 percent stacked bar chart of sentiment labels recorded in published samples from Galaxy Mall, CITO, and Tunjungan Plaza. The 181 selected records contain 105 positive, 46 negative, and 30 neutral labels. These samples are not the complete 1,000-plus review working dataset.</desc>
+  <rect width="1000" height="800" fill="#f7f3e8"/>
+  <g fill="#282421">
+    <text x="64" y="58" fill="#7b2438" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2.4">GOOGLE MAPS REVIEW CRAWLER</text>
+    <text x="64" y="116" fill="#282421" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="400">Sentiment Labels in Selected</text>
+    <text x="64" y="162" fill="#282421" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="400">Public Samples</text>
+    <text x="64" y="198" fill="#625b54" font-family="Arial, Helvetica, sans-serif" font-size="22">181 records &#183; 3 malls &#183; published repository samples</text>
+  </g>
+  <line x1="64" y1="222" x2="936" y2="222" stroke="#d8cfc0" stroke-width="1"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#282421">
+    <rect x="64" y="250" width="20" height="20" rx="2" fill="#7b2438"/>
+    <text x="94" y="268">Positive</text>
+    <rect x="218" y="250" width="20" height="20" rx="2" fill="#766d66"/>
+    <text x="248" y="268">Negative</text>
+    <rect x="374" y="250" width="20" height="20" rx="2" fill="#c6a76c"/>
+    <text x="404" y="268">Neutral</text>
+    <text x="936" y="268" text-anchor="end" fill="#766d66" font-size="18" letter-spacing="1.2">100% OF EACH SAMPLE</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="316" fill="#282421" font-size="30" font-weight="700">Galaxy Mall</text>
+    <text x="936" y="316" fill="#625b54" font-size="22" text-anchor="end">n = 21</text>
+    <rect x="64" y="332" width="872" height="30" rx="3" fill="#e5ded2"/>
+    <path d="M67 332H686.86V362H67Q64 362 64 359V335Q64 332 67 332Z" fill="#7b2438"/>
+    <rect x="686.86" y="332" width="83.05" height="30" fill="#766d66"/>
+    <path d="M769.91 332H933Q936 332 936 335V359Q936 362 933 362H769.91Z" fill="#c6a76c"/>
+    <text x="64" y="394" fill="#7b2438" font-size="24" font-weight="700">Positive 15</text>
+    <text x="354" y="394" fill="#625b54" font-size="24">Negative 2</text>
+    <text x="644" y="394" fill="#80683f" font-size="24">Neutral 4</text>
+    <line x1="64" y1="414" x2="936" y2="414" stroke="#e1d8ca" stroke-width="1"/>
+
+    <text x="64" y="458" fill="#282421" font-size="30" font-weight="700">CITO</text>
+    <text x="936" y="458" fill="#625b54" font-size="22" text-anchor="end">n = 85</text>
+    <rect x="64" y="474" width="872" height="30" rx="3" fill="#e5ded2"/>
+    <path d="M67 474H382V504H67Q64 504 64 501V477Q64 474 67 474Z" fill="#7b2438"/>
+    <rect x="382" y="474" width="410.12" height="30" fill="#766d66"/>
+    <path d="M792.12 474H933Q936 474 936 477V501Q936 504 933 504H792.12Z" fill="#c6a76c"/>
+    <text x="64" y="536" fill="#7b2438" font-size="24" font-weight="700">Positive 31</text>
+    <text x="354" y="536" fill="#625b54" font-size="24">Negative 40</text>
+    <text x="644" y="536" fill="#80683f" font-size="24">Neutral 14</text>
+    <line x1="64" y1="556" x2="936" y2="556" stroke="#e1d8ca" stroke-width="1"/>
+
+    <text x="64" y="600" fill="#282421" font-size="30" font-weight="700">Tunjungan Plaza</text>
+    <text x="936" y="600" fill="#625b54" font-size="22" text-anchor="end">n = 75</text>
+    <rect x="64" y="616" width="872" height="30" rx="3" fill="#e5ded2"/>
+    <path d="M67 616H750.33V646H67Q64 646 64 643V619Q64 616 67 616Z" fill="#7b2438"/>
+    <rect x="750.33" y="616" width="46.51" height="30" fill="#766d66"/>
+    <path d="M796.84 616H933Q936 616 936 619V643Q936 646 933 646H796.84Z" fill="#c6a76c"/>
+    <text x="64" y="678" fill="#7b2438" font-size="24" font-weight="700">Positive 59</text>
+    <text x="354" y="678" fill="#625b54" font-size="24">Negative 4</text>
+    <text x="644" y="678" fill="#80683f" font-size="24">Neutral 12</text>
+  </g>
+
+  <line x1="64" y1="700" x2="936" y2="700" stroke="#bfae9a" stroke-width="1"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="731" fill="#7b2438" font-size="18" font-weight="700" letter-spacing="1.7">COMBINED LABELS</text>
+    <text x="936" y="731" fill="#625b54" font-size="20" text-anchor="end">181 selected public sample records</text>
+    <text x="64" y="765" fill="#7b2438" font-size="26" font-weight="700">105 Positive &#183; 58.0%</text>
+    <text x="346" y="765" fill="#625b54" font-size="26" font-weight="700">46 Negative &#183; 25.4%</text>
+    <text x="650" y="765" fill="#80683f" font-size="26" font-weight="700">30 Neutral &#183; 16.6%</text>
+  </g>
+  <rect x="0" y="780" width="1000" height="80" fill="#7b2438"/>
+  <g fill="#f7f3e8" font-family="Arial, Helvetica, sans-serif" font-size="24">
+    <text x="64" y="812">Selected public repository samples only. These 181 records</text>
+    <text x="64" y="838">are not the complete 1,000+ review working dataset.</text>
+  </g>
+</svg>

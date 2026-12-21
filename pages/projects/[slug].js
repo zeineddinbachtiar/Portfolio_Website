@@ -127,8 +127,8 @@ const PROJECTS = [
     overview: 'A data collection and analysis pipeline built to extract Google Maps reviews from five major malls in Surabaya. The project collected and analyzed 1,000+ reviews using Python-based scraping and text-processing workflows. The public repository contains selected sample records from the broader working dataset.',
     tools: ['Python', 'Selenium', 'Pandas', 'ChromeDriver', 'CSV'],
     metric: null,
-    images: ['/assets/projects/google_maps.png', '/assets/projects/google_maps_2.png'],
-    imageCaptions: ['Google Maps Review Interface', 'Sample Review Dataset'],
+    images: ['/assets/projects/google_maps.png', '/assets/projects/google_maps_sample_sentiment.svg'],
+    imageCaptions: ['Google Maps Review Interface', 'Sentiment Labels in Selected Public Samples'],
     sections: [
       { heading: 'How It Works', body: 'Python scripts use Selenium and ChromeDriver to load and scroll Google Maps review panels, collect reviewer names and review text, then clean, deduplicate, and process review text for sentiment analysis.' },
       { heading: 'Findings', body: [
@@ -236,7 +236,16 @@ export default function ProjectPage({ project }) {
         </header>
 
         {/* Project gallery */}
-        <div className={project.slug === 'stockflow' ? 'project-gallery stockflow-gallery' : 'project-gallery'} style={{ padding: '24px', borderBottom: '1px solid var(--rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+        <div
+          className={
+            project.slug === 'stockflow'
+              ? 'project-gallery stockflow-gallery'
+              : project.slug === 'google-maps-crawler'
+                ? 'project-gallery google-maps-gallery'
+                : 'project-gallery'
+          }
+          style={{ padding: '24px', borderBottom: '1px solid var(--rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}
+        >
           {project.slug === 'stockflow' ? (
             <>
               <h2 className="gallery-heading">Application Interface</h2>
@@ -560,6 +569,10 @@ export default function ProjectPage({ project }) {
           .project-gallery:not(.stockflow-gallery) {
             grid-template-columns: minmax(0, 1fr) !important;
           }
+        }
+
+        .project-gallery.google-maps-gallery {
+          grid-template-columns: minmax(0, 1fr) !important;
         }
       `}</style>
     </>
