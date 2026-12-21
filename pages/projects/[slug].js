@@ -169,23 +169,23 @@ export default function ProjectPage({ project }) {
   return (
     <>
       <Head>
-        <title>{project.title} — Zeinedzin Ahmad Bachtiar</title>
+        <title>{project.title} — Zeineddin Ahmad Bachtiar</title>
       </Head>
       <Navbar />
 
-      <div style={{ marginTop: '52px', fontFamily: 'var(--sans)' }}>
+      <div className="project-page" style={{ marginTop: '52px', fontFamily: 'var(--sans)' }}>
 
         {/* Breadcrumb */}
-        <div style={{ padding: '8px 24px', borderBottom: '1px solid var(--rule)', fontSize: '12.5px', color: 'var(--muted)', display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div className="project-breadcrumb" style={{ padding: '8px 24px', borderBottom: '1px solid var(--rule)', fontSize: '12.5px', color: 'var(--muted)', display: 'flex', gap: '8px', alignItems: 'center' }}>
           <Link href="/#projects" style={{ color: 'var(--muted)' }}>← All projects</Link>
           <span>/</span>
-          <span style={{ color: 'var(--ink)', fontWeight: 500 }}>{project.title}</span>
+          <span className="project-breadcrumb-title" style={{ color: 'var(--ink)', fontWeight: 500 }}>{project.title}</span>
         </div>
 
         {/* Hero */}
         <header style={{ padding: '0 24px', borderBottom: '3px solid var(--ink)' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 200px', gap: '48px', alignItems: 'end', padding: '32px 0 28px' }}>
-            <div>
+          <div className="project-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 200px', gap: '48px', alignItems: 'end', padding: '32px 0 28px' }}>
+            <div className="project-hero-copy">
               <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '.18em', color: 'var(--burg)', fontWeight: 900, marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ display: 'block', width: '16px', height: '1px', background: 'var(--burg)' }} />
                 {project.cat} · {project.date}
@@ -197,7 +197,7 @@ export default function ProjectPage({ project }) {
                 {project.overview}
               </p>
             </div>
-            <div>
+            <div className="project-hero-details">
               <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '.12em', color: 'var(--burg)', fontWeight: 900, borderBottom: '1px solid var(--rule)', paddingBottom: '6px', marginBottom: '0' }}>Stack</div>
               {project.tools.map(t => (
                 <div key={t} style={{ padding: '8px 0', borderBottom: '1px solid var(--rule)', fontSize: '13px', fontWeight: 500 }}>{t}</div>
@@ -225,21 +225,22 @@ export default function ProjectPage({ project }) {
         </header>
 
         {/* Screenshots placeholder */}
-        <div style={{ padding: '24px', borderBottom: '1px solid var(--rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+        <div className={project.slug === 'stockflow' ? 'project-gallery stockflow-gallery' : 'project-gallery'} style={{ padding: '24px', borderBottom: '1px solid var(--rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
           {project.slug === 'stockflow' ? (
             <>
-              <div style={{ gridColumn: '1 / -1', aspectRatio: '16/9', background: '#C4B480', position: 'relative', overflow: 'hidden' }}>
-                <img src={project.images[0]} alt={`${project.title} — Inventory Explorer`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', objectPosition: 'top center' }} />
-                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(12,10,7,.85)', color: 'var(--paper)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.1em', padding: '6px 10px', fontWeight: 900 }}>Inventory Explorer</div>
-              </div>
+              <h2 className="gallery-heading">Application Interface</h2>
+              <figure className="stockflow-primary">
+                <img src={project.images[0]} alt={`${project.title} — Inventory Explorer`} />
+                <figcaption>Inventory Explorer</figcaption>
+              </figure>
               {[
                 { src: project.images[1], label: 'Stock Movement History' },
                 { src: project.images[2], label: 'Operations Dashboard' },
               ].map(item => (
-                <div key={item.src} style={{ aspectRatio: '16/9', background: '#C4B480', position: 'relative', overflow: 'hidden' }}>
-                  <img src={item.src} alt={`${project.title} — ${item.label}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', objectPosition: 'top center' }} />
-                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(12,10,7,.85)', color: 'var(--paper)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.1em', padding: '6px 10px', fontWeight: 900 }}>{item.label}</div>
-                </div>
+                <figure className="stockflow-supporting" key={item.src}>
+                  <img src={item.src} alt={`${project.title} — ${item.label}`} />
+                  <figcaption>{item.label}</figcaption>
+                </figure>
               ))}
             </>
           ) : screenshots.map((src, idx) => (
@@ -261,9 +262,9 @@ export default function ProjectPage({ project }) {
 
         {/* Content sections */}
         <div style={{ padding: '0 24px', borderBottom: '1px solid var(--rule)' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+          <div className="project-case-study-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
             {project.sections.map((sec, i) => (
-              <div key={i} style={{
+              <div className="project-case-study-section" key={i} style={{
                 padding: i % 2 === 0 ? '24px 32px 24px 0' : '24px 0 24px 32px',
                 borderRight: i % 2 === 0 ? '1px solid var(--rule)' : 'none',
                 borderBottom: i < project.sections.length - 2 ? '1px solid var(--rule)' : 'none',
@@ -306,26 +307,212 @@ export default function ProjectPage({ project }) {
         )}
 
         {/* Prev / Next */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '2px solid var(--ink)' }}>
-          <div style={{ padding: '20px 24px', cursor: prev ? 'pointer' : 'default', opacity: prev ? 1 : .3 }}
-            onClick={() => prev && (window.location.href = `/projects/${prev.slug}`)}
-            onMouseEnter={e => prev && (e.currentTarget.style.background = 'var(--rule)')}
-            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-          >
-            <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--burg)', fontWeight: 900, marginBottom: '5px' }}>← Previous</div>
-            <div style={{ fontFamily: 'var(--serif)', fontSize: '15px', fontWeight: 700 }}>{prev?.title || '—'}</div>
-          </div>
-          <div style={{ padding: '20px 24px', borderLeft: '1px solid var(--rule)', textAlign: 'right', cursor: next ? 'pointer' : 'default', opacity: next ? 1 : .3 }}
-            onClick={() => next && (window.location.href = `/projects/${next.slug}`)}
-            onMouseEnter={e => next && (e.currentTarget.style.background = 'var(--rule)')}
-            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-          >
-            <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--burg)', fontWeight: 900, marginBottom: '5px' }}>Next →</div>
-            <div style={{ fontFamily: 'var(--serif)', fontSize: '14px', fontWeight: 700 }}>{next?.title || '—'}</div>
-          </div>
+        <div className="project-navigation">
+          {prev ? (
+            <Link href={`/projects/${prev.slug}`}>
+              <a className="project-navigation-link" aria-label={`Previous project: ${prev.title}`}>
+                <span className="project-navigation-label">← Previous</span>
+                <span className="project-navigation-title">{prev.title}</span>
+              </a>
+            </Link>
+          ) : (
+            <div className="project-navigation-link project-navigation-disabled" aria-disabled="true">
+              <span className="project-navigation-label">← Previous</span>
+              <span className="project-navigation-title">—</span>
+            </div>
+          )}
+          {next ? (
+            <Link href={`/projects/${next.slug}`}>
+              <a className="project-navigation-link project-navigation-next" aria-label={`Next project: ${next.title}`}>
+                <span className="project-navigation-label">Next →</span>
+                <span className="project-navigation-title">{next.title}</span>
+              </a>
+            </Link>
+          ) : (
+            <div className="project-navigation-link project-navigation-next project-navigation-disabled" aria-disabled="true">
+              <span className="project-navigation-label">Next →</span>
+              <span className="project-navigation-title">—</span>
+            </div>
+          )}
         </div>
 
       </div>
+      {/* eslint-disable-next-line react/no-unknown-property */}
+      <style jsx>{`
+        .project-page,
+        .project-page * {
+          box-sizing: border-box;
+        }
+
+        .project-hero-grid,
+        .project-hero-copy,
+        .project-hero-details,
+        .project-case-study-grid,
+        .project-case-study-section {
+          min-width: 0;
+        }
+
+        .project-breadcrumb-title {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+
+        .stockflow-gallery {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+          gap: 12px 16px !important;
+        }
+
+        .gallery-heading {
+          grid-column: 1 / -1;
+          margin: 0 0 4px;
+          color: var(--burg);
+          font-family: var(--sans);
+          font-size: 12px;
+          font-weight: 900;
+          letter-spacing: .18em;
+          line-height: 1.4;
+          text-transform: uppercase;
+        }
+
+        .stockflow-primary,
+        .stockflow-supporting {
+          min-width: 0;
+          margin: 0;
+        }
+
+        .stockflow-primary {
+          grid-column: 1 / -1;
+        }
+
+        .stockflow-primary img,
+        .stockflow-supporting img {
+          display: block;
+          width: 100%;
+          height: auto;
+          border: 1px solid var(--rule);
+        }
+
+        .stockflow-gallery figcaption {
+          padding-top: 7px;
+          color: var(--ink);
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: .1em;
+          line-height: 1.5;
+          text-transform: uppercase;
+        }
+
+        .project-navigation {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          border-top: 2px solid var(--ink);
+        }
+
+        .project-navigation-link {
+          display: block;
+          min-width: 0;
+          padding: 20px 24px;
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .project-navigation-link:hover {
+          background: var(--rule);
+        }
+
+        .project-navigation-next {
+          border-left: 1px solid var(--rule);
+          text-align: right;
+        }
+
+        .project-navigation-label {
+          display: block;
+          margin-bottom: 5px;
+          color: var(--burg);
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+        }
+
+        .project-navigation-title {
+          display: block;
+          overflow-wrap: anywhere;
+          font-family: var(--serif);
+          font-size: 15px;
+          font-weight: 700;
+          line-height: 1.35;
+        }
+
+        .project-navigation-disabled {
+          opacity: .3;
+        }
+
+        @media (max-width: 767px) {
+          .project-breadcrumb {
+            padding-right: 16px !important;
+            padding-left: 16px !important;
+          }
+
+          .project-hero-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 22px !important;
+            align-items: start !important;
+            padding: 24px 0 22px !important;
+          }
+
+          .project-hero-copy h1 {
+            overflow-wrap: anywhere;
+          }
+
+          .project-hero-copy p {
+            text-align: left !important;
+          }
+
+          .project-hero-details a {
+            min-height: 44px;
+            padding: 14px 12px !important;
+            font-size: 12px !important;
+            letter-spacing: .07em !important;
+            overflow-wrap: anywhere;
+          }
+
+          .project-gallery {
+            padding: 20px 16px !important;
+          }
+
+          .stockflow-gallery {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 16px !important;
+          }
+
+          .stockflow-primary {
+            grid-column: auto;
+          }
+
+          .project-case-study-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+          }
+
+          .project-case-study-section {
+            padding: 20px 0 !important;
+            border-right: 0 !important;
+            border-bottom: 1px solid var(--rule) !important;
+          }
+
+          .project-case-study-section:last-child {
+            border-bottom: 0 !important;
+          }
+
+          .project-navigation-link {
+            padding: 16px 12px;
+          }
+
+          .project-navigation-title {
+            font-size: 14px;
+          }
+        }
+      `}</style>
     </>
   )
 }
