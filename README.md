@@ -11,7 +11,7 @@ It includes dedicated project detail pages, application screenshots, source-code
 ## Featured Projects
 
 - **StockFlow** — Full-stack inventory and order management system built with React, TypeScript, Express, and PostgreSQL.
-- **E-Commerce Delivery & Satisfaction Analysis** — Descriptive analysis of 113,314 orders from Brazil's Olist marketplace.
+- **E-Commerce Delivery & Satisfaction Analysis** — Descriptive analysis of 113,314 joined order-item records from Brazil's Olist marketplace. The original source dataset contains 99,441 orders; the joined dataset contains 113,314 order-item rows and 98,666 unique `order_id` values.
 - **Electric Vehicle Market Analysis** — Country-level EV adoption analysis and interactive dashboard covering 2019–2023.
 - **IoT Machine Life Monitoring System** — ESP32-based machine monitoring solution using an Omron sensor and a web dashboard.
 - **Google Maps Review Crawler** — Python-based review collection and sentiment analysis covering five major malls in Surabaya.

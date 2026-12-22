@@ -28,7 +28,7 @@ export default function EVDashboard({ tab }) {
     type: 'doughnut',
     data: {
       labels: ['United Kingdom','France','India','Netherlands'],
-      datasets: [{ data:[45,37,5,13], backgroundColor:[COLORS.uk,COLORS.fr,COLORS.india,COLORS.nl], borderWidth:0 }]
+      datasets: [{ data:[41.19,40.75,4.70,13.37], backgroundColor:[COLORS.uk,COLORS.fr,COLORS.india,COLORS.nl], borderWidth:0 }]
     },
     options: { responsive:true, maintainAspectRatio:false, cutout:'65%', plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}} } }
   }), [])
@@ -38,10 +38,10 @@ export default function EVDashboard({ tab }) {
     data: {
       labels: ['2019','2020','2021','2022','2023'],
       datasets: [
-        { label:'United Kingdom', data:[38000,109000,190000,267000,315000], borderColor:COLORS.uk,    tension:0.4, fill:false, pointRadius:4, borderWidth:2 },
-        { label:'France',         data:[42000,110000,162000,210000,275000], borderColor:COLORS.fr,    tension:0.4, fill:false, pointRadius:4, borderDash:[5,3] },
-        { label:'India',          data:[3900,5200,9400,28000,74000],        borderColor:COLORS.india, tension:0.4, fill:false, pointRadius:4, borderDash:[2,2] },
-        { label:'Netherlands',    data:[73000,97000,88000,105000,120000],   borderColor:COLORS.nl,    tension:0.4, fill:false, pointRadius:4, borderDash:[8,4] },
+        { label:'United Kingdom', data:[75228,175080,305064,371520,480000], borderColor:COLORS.uk,    tension:0.4, fill:false, pointRadius:4, borderWidth:2 },
+        { label:'France',         data:[61608,185664,297096,371088,476448], borderColor:COLORS.fr,    tension:0.4, fill:false, pointRadius:4, borderDash:[5,3] },
+        { label:'India',          data:[3792,4992,13188,48168,90432],       borderColor:COLORS.india, tension:0.4, fill:false, pointRadius:4, borderDash:[2,2] },
+        { label:'Netherlands',    data:[87192,73260,119136,71136,105888],   borderColor:COLORS.nl,    tension:0.4, fill:false, pointRadius:4, borderDash:[8,4] },
       ]
     },
     options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}}, scales:{ y:{ticks:{callback:v=>(v/1000).toFixed(0)+'K',font:{size:11}},grid:GRID}, x:{ticks:{font:{size:11}},grid:{display:false}} } }
@@ -50,32 +50,19 @@ export default function EVDashboard({ tab }) {
   const evBrandVolConfig = useMemo(() => ({
     type: 'bar',
     data: {
-      labels: ['BYD','Tesla','Volkswagen'],
-      datasets: [{ data:[13.2,2.1,1.2], backgroundColor:['#185FA5','#993C1D','#3B6D11'], borderWidth:0, borderRadius:4 }]
+      labels: ['BYD China','BYD Norway','Tesla China','Tesla USA','VW Germany'],
+      datasets: [{ data:[12.695472,0.030123,1.703580,4.287156,0.559893], backgroundColor:['#185FA5','#185FA5','#993C1D','#993C1D','#3B6D11'], borderWidth:0, borderRadius:4 }]
     },
-    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y.toFixed(1)}M units`}}}, scales:{ y:{ticks:{callback:v=>v+'M',font:{size:11}},grid:GRID}, x:{ticks:{font:{size:11}},grid:{display:false}} } }
-  }), [])
-
-  const evBrandGrowthConfig = useMemo(() => ({
-    type: 'bar',
-    data: {
-      labels: ['2020','2021','2022','2023'],
-      datasets: [
-        { label:'BYD',        data:[42,220,180,62], backgroundColor:'#185FA5', borderRadius:3, borderWidth:0 },
-        { label:'Tesla',      data:[28,90,40,38],   backgroundColor:'#993C1D', borderRadius:3, borderWidth:0 },
-        { label:'Volkswagen', data:[18,55,30,22],   backgroundColor:'#3B6D11', borderRadius:3, borderWidth:0 },
-      ]
-    },
-    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}}, scales:{ y:{ticks:{callback:v=>v+'%',font:{size:11}},grid:GRID}, x:{ticks:{font:{size:11}},grid:{display:false}} } }
+    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${(c.parsed.y*1000000).toLocaleString('en-US')} recorded units`}}}, scales:{ y:{ticks:{callback:v=>v+'M',font:{size:11}},grid:GRID}, x:{ticks:{font:{size:11}},grid:{display:false}} } }
   }), [])
 
   if (tab === 0) return (
     <>
       <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'10px', marginBottom:'18px' }}>
-        <KPI label="Total EV units" value="2.84M" sub="2019–2023 cumulative" />
+        <KPI label="Total EV units" value="3.416M" sub="2019–2023 cumulative" />
         <KPI label="Fastest growing" value="India" sub="120% CAGR · 4.7% share" />
-        <KPI label="Top brand" value="BYD" sub="13M+ units globally" />
-        <KPI label="Infra leader" value="Netherlands" sub="Highest charger density" />
+        <KPI label="Selected brand record" value="BYD China" sub="12,695,472 units" />
+        <KPI label="Netherlands infrastructure" value="163,800" sub="Recorded cumulative chargers" />
       </div>
       <Legend items={[{color:COLORS.uk,label:'United Kingdom'},{color:COLORS.fr,label:'France'},{color:COLORS.india,label:'India'},{color:COLORS.nl,label:'Netherlands'}]} />
       <ChartCanvas config={evShareConfig} height='260px' />
@@ -87,22 +74,18 @@ export default function EVDashboard({ tab }) {
       <Legend items={[{color:COLORS.uk,label:'United Kingdom'},{color:COLORS.fr,label:'France'},{color:COLORS.india,label:'India'},{color:COLORS.nl,label:'Netherlands'}]} />
       <ChartCanvas config={evTrendConfig} height='300px' />
       <div style={{ marginTop:'14px', padding:'12px 16px', background:'var(--rule)', fontSize:'13px', color:'var(--muted)', lineHeight:1.65 }}>
-        Rising fuel prices in 2021–2022 correlate with accelerated EV adoption across all 4 markets. India's growth velocity exceeds all others from 2022 onward.
+        Fuel prices in 2021–2022 and EV sales show observed co-movement across the 4 markets; this does not establish a causal relationship. India's growth velocity exceeds all others from 2022 onward.
       </div>
     </>
   )
 
   if (tab === 2) return (
-    <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'24px' }}>
-      <div>
-        <div style={{ fontSize:'9px', textTransform:'uppercase', letterSpacing:'.1em', color:'var(--muted)', marginBottom:'10px' }}>Cumulative volume (M units)</div>
-        <Legend items={[{color:'#185FA5',label:'BYD'},{color:'#993C1D',label:'Tesla'},{color:'#3B6D11',label:'Volkswagen'}]} />
-        <ChartCanvas config={evBrandVolConfig} height='240px' />
-      </div>
-      <div>
-        <div style={{ fontSize:'9px', textTransform:'uppercase', letterSpacing:'.1em', color:'var(--muted)', marginBottom:'10px' }}>YoY growth rate (%)</div>
-        <Legend items={[{color:'#185FA5',label:'BYD'},{color:'#993C1D',label:'Tesla'},{color:'#3B6D11',label:'Volkswagen'}]} />
-        <ChartCanvas config={evBrandGrowthConfig} height='240px' />
+    <div>
+      <div style={{ fontSize:'9px', textTransform:'uppercase', letterSpacing:'.1em', color:'var(--muted)', marginBottom:'10px' }}>Selected-market recorded units (M)</div>
+      <Legend items={[{color:'#185FA5',label:'BYD'},{color:'#993C1D',label:'Tesla'},{color:'#3B6D11',label:'Volkswagen'}]} />
+      <ChartCanvas config={evBrandVolConfig} height='300px' />
+      <div style={{ marginTop:'14px', padding:'12px 16px', background:'var(--rule)', fontSize:'13px', color:'var(--muted)', lineHeight:1.65 }}>
+        These are selected-market records, not global sales totals. Brand-market coverage differs by country and period, so the values are not directly comparable.
       </div>
     </div>
   )

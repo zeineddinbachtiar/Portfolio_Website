@@ -3,11 +3,27 @@ import ChartCanvas from '../ChartCanvas'
 
 const GRID = { color:'rgba(128,128,128,0.08)' }
 const STATE_DATA = [
-  {code:'AL',rate:20.88},{code:'MA',rate:18.4},{code:'PI',rate:17.2},{code:'BA',rate:14.1},
-  {code:'RN',rate:12.8},{code:'CE',rate:11.3},{code:'PB',rate:10.7},{code:'SE',rate:9.4},
-  {code:'PA',rate:8.9},{code:'PE',rate:8.2},{code:'AM',rate:7.8},{code:'RO',rate:7.1},
-  {code:'GO',rate:6.1},{code:'MT',rate:5.8},{code:'MG',rate:5.4},{code:'RJ',rate:4.9},
-  {code:'SP',rate:4.2},{code:'RS',rate:3.8},{code:'SC',rate:3.4},{code:'PR',rate:3.1},
+  {state:'AL',rate:23.93},{state:'MA',rate:19.67},{state:'PI',rate:15.97},{state:'CE',rate:15.32},
+  {state:'SE',rate:15.22},{state:'BA',rate:14.04},{state:'RJ',rate:13.47},{state:'TO',rate:12.77},
+  {state:'PA',rate:12.37},{state:'ES',rate:12.23},{state:'RR',rate:12.20},{state:'MS',rate:11.55},
+  {state:'PB',rate:11.03},{state:'PE',rate:10.80},{state:'RN',rate:10.76},{state:'SC',rate:9.75},
+  {state:'GO',rate:8.18},{state:'RS',rate:7.15},{state:'DF',rate:7.07},{state:'MT',rate:6.77},
+  {state:'SP',rate:5.89},{state:'MG',rate:5.62},{state:'PR',rate:5.00},{state:'AP',rate:4.48},
+  {state:'AM',rate:4.14},{state:'AC',rate:3.75},{state:'RO',rate:2.88},
+]
+const SATISFACTION_DATA = [
+  {delay:'On-time',score:4.294},
+  {delay:'1–2 days',score:3.917},
+  {delay:'3–5 days',score:2.809},
+  {delay:'6–7 days',score:2.008},
+  {delay:'8+ days',score:1.730},
+]
+const CATEGORY_DATA = [
+  {category:'Bed & Bath',onTime:10326,late:781},
+  {category:'Health & Beauty',onTime:8800,late:721},
+  {category:'Furniture & Decor',onTime:7664,late:575},
+  {category:'Sports & Leisure',onTime:7957,late:532},
+  {category:'Computers & Accessories',onTime:7209,late:498},
 ]
 
 const KPI = ({ label, value, sub, danger }) => (
@@ -22,10 +38,10 @@ export default function EcommerceDashboard({ tab }) {
   const overviewConfig = useMemo(() => ({
     type:'bar',
     data:{
-      labels:['Bed & Bath','Health & Beauty','Sports','Computers','Furniture','Garden','Toys','Auto'],
+      labels:CATEGORY_DATA.map(item => item.category),
       datasets:[
-        { label:'On-time', data:[9200,8400,7100,6800,5900,5200,4800,4100], backgroundColor:'#185FA5', borderRadius:3, borderWidth:0 },
-        { label:'Late',    data:[620,510,480,390,510,340,290,280],          backgroundColor:'#993C1D', borderRadius:3, borderWidth:0 },
+        { label:'On-time item records', data:CATEGORY_DATA.map(item => item.onTime), backgroundColor:'#185FA5', borderRadius:3, borderWidth:0 },
+        { label:'Late item records', data:CATEGORY_DATA.map(item => item.late), backgroundColor:'#993C1D', borderRadius:3, borderWidth:0 },
       ]
     },
     options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}}, scales:{ y:{ticks:{callback:v=>(v/1000).toFixed(1)+'K',font:{size:11}},grid:GRID}, x:{ticks:{font:{size:11},maxRotation:30},grid:{display:false}} } }
@@ -34,37 +50,23 @@ export default function EcommerceDashboard({ tab }) {
   const satConfig = useMemo(() => ({
     type:'bar',
     data:{
-      labels:['On-time','1–2d late','3–5d late','6–7d late','7d+ late'],
-      datasets:[{ data:[4.2,3.7,2.9,2.3,1.8], backgroundColor:['#185FA5','#3B6D11','#BA7517','#E24B4A','#A32D2D'], borderWidth:0, borderRadius:4 }]
+      labels:SATISFACTION_DATA.map(item => item.delay),
+      datasets:[{ data:SATISFACTION_DATA.map(item => item.score), backgroundColor:['#185FA5','#3B6D11','#BA7517','#E24B4A','#A32D2D'], borderWidth:0, borderRadius:4 }]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` Score: ${c.parsed.y.toFixed(1)}/5`}}}, scales:{ y:{min:0,max:5,ticks:{callback:v=>v+'/5',font:{size:11}},grid:GRID}, x:{ticks:{font:{size:11},maxRotation:20},grid:{display:false}} } }
-  }), [])
-
-  const distConfig = useMemo(() => ({
-    type:'bar',
-    data:{
-      labels:['On-time','Late'],
-      datasets:[
-        { label:'5 stars', data:[68,12], backgroundColor:'#185FA5', borderWidth:0 },
-        { label:'4 stars', data:[18,10], backgroundColor:'#3B6D11', borderWidth:0 },
-        { label:'3 stars', data:[6,12],  backgroundColor:'#BA7517', borderWidth:0 },
-        { label:'2 stars', data:[3,16],  backgroundColor:'#E24B4A', borderWidth:0 },
-        { label:'1 star',  data:[5,50],  backgroundColor:'#A32D2D', borderWidth:0 },
-      ]
-    },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:true,position:'bottom',labels:{font:{size:11},boxWidth:10,boxHeight:10}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}}, scales:{ x:{stacked:true,ticks:{font:{size:12}},grid:{display:false}}, y:{stacked:true,ticks:{callback:v=>v+'%',font:{size:11}},grid:GRID} } }
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` Average order review score: ${c.parsed.y.toFixed(3)}/5`}}}, scales:{ y:{min:0,max:5,ticks:{callback:v=>v+'/5',font:{size:11}},grid:GRID}, x:{ticks:{font:{size:11},maxRotation:20},grid:{display:false}} } }
   }), [])
 
   if (tab === 0) return (
     <>
       <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'10px', marginBottom:'18px' }}>
-        <KPI label="Total orders" value="113K+" sub="27 states · 71 categories" />
-        <KPI label="National late rate" value="6.58%" sub="Baseline across Brazil" />
-        <KPI label="Highest risk state" value="AL 20.88%" sub="3.2× national average" danger />
-        <KPI label="Satisfaction drop" value="57%" sub="4.2 → 1.8 (7d+ delays)" />
+        <KPI label="Source orders" value="99,441" sub="Across 27 states" />
+        <KPI label="Orders with both dates" value="96,476" sub="Delivery-rate denominator" />
+        <KPI label="National late orders" value="7,827" sub="8.11% of orders with both dates" />
+        <KPI label="Alagoas late-delivery rate" value="23.93%" sub="About 3.0× the national rate" danger />
       </div>
+      <div style={{ fontSize:'12px', color:'var(--muted)', marginBottom:'10px' }}>Product-category delivery counts are item-level records, not unique orders.</div>
       <div style={{ display:'flex', gap:'12px', marginBottom:'10px' }}>
-        {[{color:'#185FA5',label:'On-time'},{color:'#993C1D',label:'Late'}].map(({color,label}) => (
+        {[{color:'#185FA5',label:'On-time item records'},{color:'#993C1D',label:'Late item records'}].map(({color,label}) => (
           <span key={label} style={{ display:'flex', alignItems:'center', gap:'5px', fontSize:'11px', color:'var(--muted)' }}>
             <span style={{ width:10, height:10, borderRadius:2, background:color, display:'inline-block' }} />{label}
           </span>
@@ -77,14 +79,14 @@ export default function EcommerceDashboard({ tab }) {
   if (tab === 1) return (
     <>
       <div style={{ fontSize:'13px', color:'var(--muted)', marginBottom:'14px' }}>
-        Late delivery rate by state — <strong style={{ color:'#A32D2D', fontWeight:500 }}>red = above 6.58% national average</strong>
+        Order-level late-delivery rate by state — <strong style={{ color:'#A32D2D', fontWeight:500 }}>red = above 8.11% national average</strong>
       </div>
       {STATE_DATA.map(s => {
-        const hi = s.rate > 6.58
-        const pct = Math.round(s.rate / 22 * 100)
+        const hi = s.rate > 8.11
+        const pct = Math.round(s.rate / 23.93 * 100)
         return (
-          <div key={s.code} style={{ display:'flex', alignItems:'center', gap:'10px', padding:'7px 0', borderBottom:'0.5px solid var(--rule)' }}>
-            <span style={{ width:'28px', fontSize:'12px', fontWeight:500, color: hi ? '#A32D2D' : 'var(--muted)', flexShrink:0 }}>{s.code}</span>
+          <div key={s.state} style={{ display:'flex', alignItems:'center', gap:'10px', padding:'7px 0', borderBottom:'0.5px solid var(--rule)' }}>
+            <span style={{ width:'28px', fontSize:'12px', fontWeight:500, color: hi ? '#A32D2D' : 'var(--muted)', flexShrink:0 }}>{s.state}</span>
             <div style={{ flex:1, height:'7px', background:'var(--rule)', borderRadius:'4px', overflow:'hidden' }}>
               <div style={{ width:`${pct}%`, height:'100%', background: hi ? '#E24B4A' : '#888780', borderRadius:'4px' }} />
             </div>
@@ -94,25 +96,21 @@ export default function EcommerceDashboard({ tab }) {
         )
       })}
       <div style={{ marginTop:'14px', padding:'12px 16px', background:'var(--rule)', fontSize:'13px', color:'var(--muted)', lineHeight:1.65 }}>
-        Northeast Brazil (AL, MA, PI, BA) shows structurally elevated late rates — infrastructure failure, not volume issue.
+        Rates use orders with both actual and estimated delivery dates. The state comparisons identify regional differences but do not establish their causes.
       </div>
     </>
   )
 
   if (tab === 2) return (
     <>
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'24px' }}>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr', gap:'24px' }}>
         <div>
-          <div style={{ fontSize:'9px', textTransform:'uppercase', letterSpacing:'.1em', color:'var(--muted)', marginBottom:'10px' }}>Avg review score by delay</div>
+          <div style={{ fontSize:'9px', textTransform:'uppercase', letterSpacing:'.1em', color:'var(--muted)', marginBottom:'10px' }}>Average order review score by delivery delay</div>
           <ChartCanvas config={satConfig} height='240px' />
-        </div>
-        <div>
-          <div style={{ fontSize:'9px', textTransform:'uppercase', letterSpacing:'.1em', color:'var(--muted)', marginBottom:'10px' }}>Score distribution</div>
-          <ChartCanvas config={distConfig} height='240px' />
         </div>
       </div>
       <div style={{ marginTop:'14px', padding:'12px 16px', background:'var(--rule)', fontSize:'13px', color:'var(--muted)', lineHeight:1.65 }}>
-        On-time orders average 4.2/5 vs 1.8/5 for delays &gt;7 days — a 57% drop. Every additional day of delay reduces review score by ~0.35 points.
+        Average scores range from 4.294/5 for on-time orders to 1.730/5 for orders delayed 8+ days, an approximately 59.71% reduction. The score distribution is omitted because verified order-grouped review records are unavailable.
       </div>
     </>
   )

@@ -5,7 +5,7 @@ const LEADERSHIP = [
     period: 'Feb 2024 – Feb 2025',
     role: 'Chair, Student Outreach Division',
     org: 'Student Legislative Council (BLM) · ELECTICS Faculty, ITS',
-    desc: 'Led 6+ faculty-wide surveys and 10+ focus group discussions engaging 700+ students. Authored 3 formal reports directly adopted to inform faculty policy at institutional level. Managed a division team, coordinating outreach initiatives and structured reporting to the legislative body.',
+    desc: 'Led 6+ faculty-wide surveys and 10+ focus group discussions engaging 700+ students. Managed outreach coordination and prepared structured feedback and reports for the legislative body.',
   },
   {
     period: 'Feb 2023 – Jan 2024',

@@ -173,7 +173,7 @@ export default function Resume() {
 
   const KEY_NUMBERS = [
     { value:'3.34', label:'GPA / 4.00', accent:true },
-    { value:'3', label:'Work Experiences' },
+    { value:'4', label:'Work Experiences' },
     { value:'17', label:'Certifications' },
     { value:'4', label:'Projects' },
   ]
@@ -191,7 +191,7 @@ export default function Resume() {
       {/* PAGE HEADER */}
       <div className="resume-header" style={{ borderBottom:'3px solid var(--ink)', padding:'0 28px', marginTop:'52px' }}>
         <div className="resume-toprow" style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'8px 0', borderBottom:'1px solid var(--rule)', fontSize:'11px', textTransform:'uppercase', letterSpacing:'.14em', color:'var(--muted)', fontWeight:700 }}>
-          <span>Zeineddin Ahmad Bachtiar · Curriculum Vitae · Q2 2026</span>
+          <span>Zeineddin Ahmad Bachtiar · Curriculum Vitae · 2026 Edition</span>
           <div className="resume-dlbtns" style={{ display:'flex' }}>
             <DlBtn label="General CV"     variant="general" />
             <DlBtn label="Business Ops"   variant="ops" />
@@ -271,21 +271,27 @@ export default function Resume() {
             {(() => {
               const experience = [
                 {
+                  ops: false, odp: false, biz: true, dev: true,
+                  role: 'Freelancer', org: 'Independent Projects · Automation, Web & Data', date: 'Apr 2026 – Present · Sidoarjo, Indonesia',
+                  points: ['Develop StockFlow, a full-stack inventory and order management application using React, TypeScript, Express 5, and PostgreSQL','Build n8n workflow automations and websites based on project requirements','Develop Python programs for data cleaning, transformation, analysis, and audio signal processing'],
+                  tags: ['Automation','Web Development','Data','Python']
+                },
+                {
                   ops: true, odp: true, biz: true, dev: false,
                   role: 'Executive Assistant', org: 'Turnkey Inside · Financial Technology & Operations', date: 'Dec 2025 – Mar 2026 · Batu, Indonesia',
-                  points: ['Analysed 5 proprietary trading firms across 10+ criteria — payout rules, drawdown limits, penalty structures — producing ranked recommendation adopted by management','Built consolidated daily P/L tracking dashboard in Excel aggregating results across multiple traders and platforms','Documented 10+ operational workflows across 6 process areas, standardising operations across 4 divisions','Evaluated 5+ vendor proposals on scope, cost, and feasibility; developed 10+ onboarding modules','Tracked milestones across 5+ concurrent vendor projects, managing timelines and escalating blockers'],
+                  points: ['Compared 5 proprietary trading firms across 10+ criteria, including payout rules, profit splits, drawdown limits, penalties, and restricted countries; prepared a ranked recommendation report','Built an Excel daily P/L dashboard consolidating trader results across multiple trading platforms','Documented 10+ operational workflows across 6 process areas and trained operational team members on updated procedures','Evaluated 5+ vendors and tracked milestones across 5+ concurrent projects'],
                   tags: ['Business Ops','ODP / MT','Data Analysis','Excel']
                 },
                 {
                   ops: true, odp: true, biz: false, dev: true,
                   role: 'Laboratory Assistant', org: 'ITS · Multimedia & Internet of Things Laboratory', date: 'Aug 2024 – May 2025 · Surabaya, Indonesia',
-                  points: ['Managed formal lab sessions for 40+ engineering students per semester across embedded systems, IoT, and machine learning','Mentored student cohorts end-to-end from hardware staging to cloud integration, ensuring full cohort completion'],
+                  points: ['Facilitated practical sessions for 40+ engineering students per semester in embedded systems, IoT, and machine learning','Guided students through hardware-to-cloud integration during practical projects'],
                   tags: ['Coordination','Teaching']
                 },
                 {
                   ops: true, odp: true, biz: true, dev: false,
                   role: 'Intern — Business Development', org: 'PT Satkomindo Mediyasa', date: 'Feb 2024 – Jun 2024 · Jakarta, Indonesia',
-                  points: ['Produced market and regulatory research across IoT and industrial automation, delivering benchmarks that shaped strategy for 2+ client engagements','Contributed to business proposals and presentations that resulted in pilot agreements with 2 major industry partners','Built a remote monitoring dashboard for 200+ deployed IoT devices, reducing dependency on manual on-site checks'],
+                  points: ['Conducted market and regulatory research related to IoT and industrial automation','Built a remote monitoring dashboard for 200+ IoT devices deployed across Indonesia'],
                   tags: ['Business Dev','Market Research','Dashboard']
                 }
               ]
@@ -303,13 +309,13 @@ export default function Resume() {
                 {
                   ops: false, odp: true, biz: true, dev: false,
                   role: 'E-Commerce Delivery & Satisfaction Analysis', org: 'Personal Project · Apr 2026', date: '',
-                  points: ['Root cause analysis on 113K+ orders across 27 states and 71 categories — isolated Northeast Brazil (AL: 20.88% late rate vs 6.58% national avg)','Applied correlation analysis: on-time orders averaged 4.2/5 vs 1.8/5 for delays over 7 days — 57% drop','Delivered 5 structured business recommendations including regional warehouse expansion and automated seller scorecards'],
+                  points: ['Descriptive analysis of 113,314 joined order-item records across 27 states and 71 categories, based on 99,441 source orders and 98,666 unique order IDs','Compared order-level review scores: 4.29/5 for on-time orders vs 1.73/5 for orders delayed 8+ days, an approximately 59.71% reduction','Delivered 5 structured business recommendations, including regional warehouse expansion and automated seller scorecards'],
                   tags: ['Python','Pandas','Power BI','DAX','Business Rec.']
                 },
                 {
                   ops: false, odp: false, biz: true, dev: false,
                   role: 'Global EV Market Dashboard Architecture', org: 'Personal Project · Apr 2026', date: '',
-                  points: ["End-to-end EV market analysis across 4 countries (2019–2023), revealing India's 120% CAGR despite 4.7% market share","Identified BYD's volume dominance (13M+ units vs Tesla's 2M+) and positive correlation between fuel prices and EV adoption"],
+                  points: ["End-to-end EV market analysis across 4 countries (2019–2023), with India's 120.99% CAGR and 4.70% market share in the country-level dataset",'Used selected-market brand records for BYD China, Tesla China, Tesla USA, and VW Germany; these records are not directly comparable global totals','Described observed co-movement between fuel prices and EV adoption without causal claims'],
                   tags: ['Python','Pandas','Power BI','DAX']
                 },
                 {
@@ -387,7 +393,7 @@ export default function Resume() {
           <div>
             <SecHead title="Leadership & Institutional" />
             <RItem f={filter} ops odp biz={false} role="Chair, Student Outreach Division" org="Student Legislative Council (BLM) · ELECTICS Faculty, ITS" date="Feb 2024 – Feb 2025 · Surabaya"
-              points={['Led 6+ faculty-wide surveys and 10+ focus group discussions engaging 700+ students','Synthesised findings into 3 formal reports directly adopted to inform faculty policy','Managed division team, coordinating outreach and structured reporting to legislative body']}
+              points={['Led 6+ faculty-wide surveys and 10+ focus group discussions engaging 700+ students','Managed outreach coordination and structured feedback/reporting to the legislative body']}
               tags={['Leadership','Stakeholder Mgmt']} />
             <RItem f={filter} ops odp biz={false} role="Legislative Council Member" org="Student Legislative Council (BLM) · ELECTICS Faculty, ITS" date="Feb 2023 – Jan 2024 · Surabaya"
               points={['Drafted and reviewed 7 legislative documents representing 1,000+ students','Translated grassroots concerns into formal institutional feedback at monthly plenary sessions']}

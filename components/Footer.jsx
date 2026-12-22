@@ -90,7 +90,7 @@ export default function Footer() {
         textTransform: 'uppercase', letterSpacing: '.1em', fontWeight: 600,
       }}>
         <span>Zeineddin Ahmad Bachtiar · Surabaya, Indonesia</span>
-        <span>Portfolio · Edition Q2 2026</span>
+        <span>Portfolio · 2026 Edition</span>
         <span>Computer Engineering · ITS</span>
       </div>
     </footer>
