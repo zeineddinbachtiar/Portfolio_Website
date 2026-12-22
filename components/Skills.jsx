@@ -109,65 +109,52 @@ export default function Skills() {
     <section id="skills" style={{ padding: '0 24px', borderBottom: '1px solid var(--rule)' }}>
       <style>{`
         .skills-category-grid {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          padding: 4px 0 24px;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          padding: 0 0 24px;
+          border-top: 1px solid var(--rule);
         }
         .skills-category-items {
           display: flex;
           flex-wrap: wrap;
-          align-items: stretch;
-          gap: 8px;
+          align-items: flex-start;
+          gap: 6px;
           list-style: none;
-          padding: 12px 18px 14px 70px;
+          margin: 0;
+          padding: 0;
         }
         .skills-category-row {
           min-width: 0;
-          border: 1px solid var(--rule);
-          border-top: 2px solid var(--ink);
-        }
-        .skills-category-label {
-          display: grid;
-          grid-template-columns: 40px minmax(0, 1fr) auto;
-          align-items: baseline;
-          gap: 12px;
-          min-width: 0;
-          padding: 12px 18px 14px;
+          padding: 14px 18px 16px;
           border-bottom: 1px solid var(--rule);
         }
-        .skills-category-number {
+        .skills-category-row:nth-child(odd) {
+          border-right: 1px solid var(--rule);
+        }
+        .skills-category-row:last-child {
+          grid-column: 1 / -1;
+          border-right: 0;
+        }
+        .skills-category-label {
+          margin: 0 0 10px;
           color: var(--burg);
-          font: 400 27px/1 var(--serif);
-          letter-spacing: -.04em;
-          white-space: nowrap;
-        }
-        .skills-category-title {
-          margin: 0;
-          color: var(--ink);
-          font: 700 21px/1.2 var(--serif);
-          letter-spacing: -.02em;
-        }
-        .skills-category-count {
-          color: var(--muted);
-          font-size: 10px;
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: .14em;
           line-height: 1.4;
-          letter-spacing: .04em;
-          text-align: right;
-          white-space: nowrap;
+          text-transform: uppercase;
         }
         .skills-category-item {
           display: flex;
-          align-items: baseline;
+          align-items: center;
           flex: 0 1 auto;
           min-width: 0;
           max-width: 100%;
-          min-height: 44px;
-          padding: 9px 12px;
-          border: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+          padding: 4px 8px;
+          border: 1px solid var(--rule);
           color: var(--ink);
-          font-size: 14px;
-          line-height: 1.45;
+          font-size: 12px;
+          line-height: 1.4;
           overflow-wrap: anywhere;
         }
         .skills-cert-row {
@@ -241,19 +228,21 @@ export default function Skills() {
           border-left: 2px solid var(--rule);
         }
         @media (max-width: 767px) {
-          .skills-category-items { gap: 6px; padding: 10px 10px 12px 54px; }
-          .skills-category-label {
-            grid-template-columns: 34px minmax(0, 1fr) auto;
-            gap: 8px;
-            padding: 11px 12px 13px;
+          .skills-category-grid {
+            grid-template-columns: minmax(0, 1fr);
           }
-          .skills-category-number { font-size: 23px; }
-          .skills-category-title { font-size: 19px; }
-          .skills-category-count { font-size: 10px; }
+          .skills-category-row,
+          .skills-category-row:nth-child(odd) {
+            padding: 12px 10px 14px;
+            border-right: 0;
+          }
+          .skills-category-row:last-child {
+            grid-column: auto;
+          }
+          .skills-category-label { margin-bottom: 8px; }
           .skills-category-item {
-            min-height: 42px;
-            padding: 8px 10px;
-            font-size: 13px;
+            padding: 4px 7px;
+            font-size: 11px;
           }
         }
         @media (max-width: 520px) {
@@ -289,13 +278,9 @@ export default function Skills() {
 
       <div style={{ borderBottom: '1px solid var(--rule)' }}>
         <div className="skills-category-grid">
-          {SKILL_CATEGORIES.map((category, index) => (
+          {SKILL_CATEGORIES.map(category => (
             <section className="skills-category-row" key={category.name}>
-              <div className="skills-category-label">
-                <span className="skills-category-number">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="skills-category-title">{category.name}</h3>
-                <span className="skills-category-count">{category.skills.length} skills</span>
-              </div>
+              <h3 className="skills-category-label">{category.name}</h3>
               <ul className="skills-category-items">
                 {category.skills.map(skill => (
                   <li className="skills-category-item" key={skill}>
