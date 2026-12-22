@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const LINKS = [
   { label: 'Home',       href: '#home'        },
@@ -28,10 +28,20 @@ function smoothScrollTo(targetY, duration = 500) {
   requestAnimationFrame(step)
 }
 
+function focusNavigationTarget(target) {
+  if (!target.hasAttribute('tabindex') && !target.matches('a[href], button, input, select, textarea')) {
+    target.setAttribute('tabindex', '-1')
+  }
+  target.focus({ preventScroll: true })
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const menuButtonRef = useRef(null)
+  const primaryNavRef = useRef(null)
+  const mobileMenuRef = useRef(null)
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 8)
@@ -40,31 +50,89 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768)
+    const check = () => {
+      const mobile = window.innerWidth < 768
+      const activeElement = document.activeElement
+      const activeHref = activeElement?.getAttribute('href')
+      const focusWasInMenu = mobileMenuRef.current?.contains(activeElement)
+      const focusWasOnToggle = menuButtonRef.current === activeElement
+      const focusWasInPrimaryNav = primaryNavRef.current?.contains(activeElement)
+      setIsMobile(mobile)
+
+      if (!mobile) {
+        setMenuOpen(false)
+        if (focusWasInMenu || focusWasOnToggle) {
+          requestAnimationFrame(() => {
+            const desktopLink = Array.from(primaryNavRef.current?.querySelectorAll('a') || [])
+              .find(link => link.getAttribute('href') === activeHref)
+            ;(desktopLink || primaryNavRef.current?.querySelector('a'))?.focus()
+          })
+        }
+      } else if (focusWasInPrimaryNav) {
+        requestAnimationFrame(() => menuButtonRef.current?.focus())
+      }
+    }
     check()
     window.addEventListener('resize', check)
     return () => window.removeEventListener('resize', check)
   }, [])
 
+  useEffect(() => {
+    if (window.location.pathname !== '/' || window.innerWidth >= 768) return
+    const target = LINKS.some(link => link.href === window.location.hash)
+      ? document.querySelector(window.location.hash)
+      : null
+    if (target) focusNavigationTarget(target)
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen || !isMobile) return undefined
+
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen, isMobile])
+
   // Close menu on scroll
   useEffect(() => {
     if (menuOpen) {
-      const close = () => setMenuOpen(false)
+      const close = () => {
+        if (mobileMenuRef.current?.contains(document.activeElement)) {
+          menuButtonRef.current?.focus()
+        }
+        setMenuOpen(false)
+      }
       window.addEventListener('scroll', close, { passive: true })
       return () => window.removeEventListener('scroll', close)
     }
   }, [menuOpen])
 
   const handleAnchorClick = (e, href) => {
+    const fromMobileMenu = isMobile && mobileMenuRef.current?.contains(e.currentTarget)
     e.preventDefault()
     setMenuOpen(false)
     if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      if (fromMobileMenu) menuButtonRef.current?.focus()
       window.location.href = '/' + href
       return
     }
     const target = document.querySelector(href)
-    if (!target) return
+    if (!target) {
+      if (fromMobileMenu) menuButtonRef.current?.focus()
+      return
+    }
+    if (fromMobileMenu) focusNavigationTarget(target)
     const top = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - NAVBAR_HEIGHT)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo(0, top)
+      return
+    }
     smoothScrollTo(top, 500)
   }
 
@@ -79,7 +147,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav style={{
+      <nav ref={primaryNavRef} style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
         height: `${NAVBAR_HEIGHT}px`, background: 'var(--ink)',
         display: 'flex', alignItems: 'stretch', justifyContent: 'flex-end',
@@ -87,7 +155,7 @@ export default function Navbar() {
         boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.4)' : 'none',
         transition: 'box-shadow 0.2s',
         fontFamily: 'var(--sans)',
-      }}>
+      }} aria-label="Primary navigation">
 
         {isMobile ? (
           /* Mobile — nama kiri, hamburger kanan */
@@ -98,6 +166,11 @@ export default function Navbar() {
               </span>
             </div>
             <button
+              ref={menuButtonRef}
+              type="button"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation-menu"
               onClick={() => setMenuOpen(o => !o)}
               style={{
                 width: `${NAVBAR_HEIGHT}px`, height: `${NAVBAR_HEIGHT}px`,
@@ -148,17 +221,25 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile dropdown menu */}
-      {isMobile && (
-        <div style={{
+      <nav
+        ref={mobileMenuRef}
+        id="mobile-navigation-menu"
+        aria-label="Mobile navigation"
+        aria-hidden={!isMobile || !menuOpen}
+        style={{
           position: 'fixed', top: `${NAVBAR_HEIGHT}px`, left: 0, right: 0, zIndex: 99,
           background: 'var(--ink)', borderBottom: '3px solid var(--burg)',
           fontFamily: 'var(--sans)',
           maxHeight: menuOpen ? '400px' : '0',
           overflow: 'hidden',
-          transition: 'max-height 0.3s ease',
+          visibility: isMobile && menuOpen ? 'visible' : 'hidden',
+          pointerEvents: isMobile && menuOpen ? 'auto' : 'none',
+          transition: 'max-height 0.3s ease, visibility 0.3s',
+          display: isMobile ? 'block' : 'none',
         }}>
           {LINKS.map((l) => (
             <a key={l.href} href={l.href}
+              tabIndex={menuOpen && isMobile ? 0 : -1}
               onClick={(e) => handleAnchorClick(e, l.href)}
               style={{
                 display: 'flex', alignItems: 'center',
@@ -178,11 +259,13 @@ export default function Navbar() {
             padding: '14px 20px', fontSize: '11px', fontWeight: 700,
             textTransform: 'uppercase', letterSpacing: '.14em',
             color: 'var(--paper)', background: 'var(--burg)', cursor: 'pointer',
+          }} tabIndex={menuOpen && isMobile ? 0 : -1} onClick={() => {
+            setMenuOpen(false)
+            menuButtonRef.current?.focus()
           }}>
             Resume ↗
           </a>
-        </div>
-      )}
+      </nav>
     </>
   )
 }

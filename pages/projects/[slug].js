@@ -184,7 +184,7 @@ export default function ProjectPage({ project }) {
       </Head>
       <Navbar />
 
-      <div className="project-page" style={{ marginTop: '52px', fontFamily: 'var(--sans)' }}>
+      <main id="main-content" className="project-page" tabIndex={-1} style={{ marginTop: '52px', fontFamily: 'var(--sans)' }}>
 
         {/* Breadcrumb */}
         <div className="project-breadcrumb" style={{ padding: '8px 24px', borderBottom: '1px solid var(--rule)', fontSize: '12.5px', color: 'var(--muted)', display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -357,7 +357,7 @@ export default function ProjectPage({ project }) {
           )}
         </div>
 
-      </div>
+      </main>
       {/* eslint-disable-next-line react/no-unknown-property */}
       <style jsx>{`
         .project-page,

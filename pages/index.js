@@ -15,11 +15,13 @@ export default function Home() {
         <meta name="description" content="Business Ops & Data Analyst — ITS Surabaya" />
       </Head>
       <Navbar />
-      <Masthead />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Leadership />
+      <main id="main-content" className="main-content" tabIndex={-1}>
+        <Masthead />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Leadership />
+      </main>
       <Footer />
     </div>
   )

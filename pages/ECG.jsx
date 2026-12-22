@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 const game = () => {
   return (
-    <div className='w-full'>
+    <main id="main-content" className='w-full' tabIndex={-1}>
       <div 
         className='w-screen h-[70vh] relative bg-cover bg-center bg-no-repeat'
         style={{ backgroundImage: `url(${ECG.src || ECG})` }}
@@ -74,7 +74,7 @@ const game = () => {
           <p className='underline cursor-pointer'>Back</p>
         </Link>
       </div>
-    </div>
+    </main>
   );
 };
 

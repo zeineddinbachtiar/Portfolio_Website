@@ -125,7 +125,7 @@ export default function Resume() {
   }
 
   const DlBtn = ({ label, variant, last }) => (
-    <button onClick={() => downloadCV(variant)} style={{
+    <button type="button" aria-label={`Download ${label}`} onClick={() => downloadCV(variant)} style={{
       display:'flex', alignItems:'center', gap:'7px',
       padding:'9px 18px', fontSize:'11px', textTransform:'uppercase',
       letterSpacing:'.1em', fontWeight:900, cursor:'pointer',
@@ -188,6 +188,7 @@ export default function Resume() {
       <Head><title>Resume — Zeineddin Ahmad Bachtiar</title></Head>
       <Navbar />
 
+      <main id="main-content" className="main-content" tabIndex={-1}>
       {/* PAGE HEADER */}
       <div className="resume-header" style={{ borderBottom:'3px solid var(--ink)', padding:'0 28px', marginTop:'52px' }}>
         <div className="resume-toprow" style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'8px 0', borderBottom:'1px solid var(--rule)', fontSize:'11px', textTransform:'uppercase', letterSpacing:'.14em', color:'var(--muted)', fontWeight:700 }}>
@@ -218,7 +219,7 @@ export default function Resume() {
           {FILTERS.map(fc => {
             const on = filter === fc.key
             return (
-              <button key={fc.key} className="resume-filterbtn" onClick={() => toggle(fc.key)} style={{
+              <button key={fc.key} type="button" aria-pressed={on} className="resume-filterbtn" onClick={() => toggle(fc.key)} style={{
                 display:'flex', alignItems:'center', gap:'6px', marginRight:'10px',
                 fontSize:'11px', fontWeight:700, textTransform:'uppercase', letterSpacing:'.1em',
                 padding:'6px 14px', border:'1px solid', cursor:'pointer',
@@ -404,7 +405,7 @@ export default function Resume() {
           <div className="resume-contact-tabs-mobile" style={{ display:'none', marginTop:'8px' }}>
             <div style={{ display:'flex', border:'1px solid var(--ink)' }}>
               {SIDEBAR.map((sec,i) => (
-                <button key={i} onClick={() => setMobileTab(i)} style={{
+                <button key={i} type="button" aria-pressed={mobileTab === i} onClick={() => setMobileTab(i)} style={{
                   flex:1, textAlign:'center', padding:'10px 4px',
                   fontSize:'10px', fontFamily:'var(--sans)', fontWeight:900,
                   textTransform:'uppercase', letterSpacing:'.08em', cursor:'pointer',
@@ -425,6 +426,7 @@ export default function Resume() {
 
         </div>
       </div>
+      </main>
     </>
   )
 }

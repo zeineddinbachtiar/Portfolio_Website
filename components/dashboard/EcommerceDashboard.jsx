@@ -27,9 +27,9 @@ const CATEGORY_DATA = [
 ]
 
 const KPI = ({ label, value, sub, danger }) => (
-  <div style={{ background:'var(--rule)', padding:'12px 14px' }}>
+  <div className="dashboard-kpi" style={{ background:'var(--rule)', padding:'12px 14px' }}>
     <div style={{ fontSize:'9px', textTransform:'uppercase', letterSpacing:'.1em', color:'var(--muted)', fontWeight:700, marginBottom:'4px' }}>{label}</div>
-    <div style={{ fontFamily:'var(--serif)', fontSize:'20px', fontWeight:700, color: danger ? '#A32D2D' : 'var(--ink)' }}>{value}</div>
+    <div className="dashboard-kpi-value" style={{ fontFamily:'var(--serif)', fontSize:'20px', fontWeight:700, color: danger ? '#A32D2D' : 'var(--ink)' }}>{value}</div>
     {sub && <div style={{ fontSize:'10px', color:'var(--muted)', marginTop:'2px' }}>{sub}</div>}
   </div>
 )
@@ -51,14 +51,14 @@ export default function EcommerceDashboard({ tab }) {
     type:'bar',
     data:{
       labels:SATISFACTION_DATA.map(item => item.delay),
-      datasets:[{ data:SATISFACTION_DATA.map(item => item.score), backgroundColor:['#185FA5','#3B6D11','#BA7517','#E24B4A','#A32D2D'], borderWidth:0, borderRadius:4 }]
+      datasets:[{ label:'Average order review score (out of 5)', data:SATISFACTION_DATA.map(item => item.score), backgroundColor:['#185FA5','#3B6D11','#BA7517','#E24B4A','#A32D2D'], borderWidth:0, borderRadius:4 }]
     },
     options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` Average order review score: ${c.parsed.y.toFixed(3)}/5`}}}, scales:{ y:{min:0,max:5,ticks:{callback:v=>v+'/5',font:{size:11}},grid:GRID}, x:{ticks:{font:{size:11},maxRotation:20},grid:{display:false}} } }
   }), [])
 
   if (tab === 0) return (
     <>
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'10px', marginBottom:'18px' }}>
+      <div className="dashboard-kpi-grid">
         <KPI label="Source orders" value="99,441" sub="Across 27 states" />
         <KPI label="Orders with both dates" value="96,476" sub="Delivery-rate denominator" />
         <KPI label="National late orders" value="7,827" sub="8.11% of orders with both dates" />
@@ -72,7 +72,7 @@ export default function EcommerceDashboard({ tab }) {
           </span>
         ))}
       </div>
-      <ChartCanvas config={overviewConfig} height='260px' />
+      <ChartCanvas config={overviewConfig} name="On-time and late item records by product category" height='260px' />
     </>
   )
 
@@ -106,7 +106,7 @@ export default function EcommerceDashboard({ tab }) {
       <div style={{ display:'grid', gridTemplateColumns:'1fr', gap:'24px' }}>
         <div>
           <div style={{ fontSize:'9px', textTransform:'uppercase', letterSpacing:'.1em', color:'var(--muted)', marginBottom:'10px' }}>Average order review score by delivery delay</div>
-          <ChartCanvas config={satConfig} height='240px' />
+          <ChartCanvas config={satConfig} name="Average order review score by delivery delay" height='240px' />
         </div>
       </div>
       <div style={{ marginTop:'14px', padding:'12px 16px', background:'var(--rule)', fontSize:'13px', color:'var(--muted)', lineHeight:1.65 }}>

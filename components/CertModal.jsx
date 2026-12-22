@@ -142,7 +142,7 @@ export default function CertModal({ cert, onClose }) {
             >
               ↓ Download
             </a>
-            <button ref={closeButtonRef} onClick={onClose} aria-label={`Close certificate preview for ${cert.name}`} style={{
+            <button type="button" ref={closeButtonRef} onClick={onClose} aria-label={`Close certificate preview for ${cert.name}`} style={{
               width: '30px', height: '30px', display: 'flex', alignItems: 'center',
               justifyContent: 'center', background: 'none', border: 'none',
               cursor: 'pointer', fontSize: '18px', color: 'var(--muted)',
@@ -226,7 +226,7 @@ export default function CertModal({ cert, onClose }) {
           alignItems: 'center', flexShrink: 0,
         }}>
           <span style={{ fontSize: '11px', color: 'var(--muted)' }}>{cert.issuer} · {cert.year}</span>
-          <button onClick={onClose} aria-label={`Close certificate preview for ${cert.name}`} style={{
+          <button type="button" onClick={onClose} aria-label={`Close certificate preview for ${cert.name}`} style={{
             padding: '5px 14px', fontSize: '11px', fontWeight: 700,
             textTransform: 'uppercase', letterSpacing: '.08em',
             background: 'transparent', color: 'var(--ink)',
