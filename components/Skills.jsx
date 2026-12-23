@@ -1,5 +1,68 @@
 import { useState } from 'react'
+import {
+  SiAdonisjs,
+  SiArduino,
+  SiC,
+  SiCplusplus,
+  SiCsharp,
+  SiCss3,
+  SiDocker,
+  SiEspressif,
+  SiExpress,
+  SiFigma,
+  SiGit,
+  SiHtml5,
+  SiJavascript,
+  SiJupyter,
+  SiMicrosoftexcel,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPandas,
+  SiPostgresql,
+  SiPostman,
+  SiPowerbi,
+  SiPython,
+  SiPytorch,
+  SiReact,
+  SiTailwindcss,
+  SiTensorflow,
+  SiTypescript,
+} from 'react-icons/si'
+import { FaDatabase } from 'react-icons/fa'
 import CertModal from './CertModal'
+
+const SKILL_ICONS = {
+  Python: [SiPython, '#3776AB'],
+  SQL: [FaDatabase, '#687078'],
+  Pandas: [SiPandas, '#150458'],
+  'Power BI': [SiPowerbi, '#C9A800'],
+  Excel: [SiMicrosoftexcel, '#217346'],
+  Jupyter: [SiJupyter, '#F37626'],
+  C: [SiC, '#555555'],
+  'C++': [SiCplusplus, '#00599C'],
+  'C#': [SiCsharp, '#512BD4'],
+  JavaScript: [SiJavascript, '#B89B00'],
+  TypeScript: [SiTypescript, '#3178C6'],
+  HTML: [SiHtml5, '#E34F26'],
+  CSS: [SiCss3, '#1572B6'],
+  React: [SiReact, '#2596BE'],
+  'Next.js': [SiNextdotjs, '#111111'],
+  'Node.js': [SiNodedotjs, '#5FA04E'],
+  'Express.js': [SiExpress, '#555555'],
+  AdonisJS: [SiAdonisjs, '#5A45FF'],
+  'Tailwind CSS': [SiTailwindcss, '#06A6C2'],
+  ESP32: [SiEspressif, '#E7352C'],
+  'Arduino IDE': [SiArduino, '#00979D'],
+  PostgreSQL: [SiPostgresql, '#4169E1'],
+  MongoDB: [SiMongodb, '#47A248'],
+  Docker: [SiDocker, '#2496ED'],
+  Git: [SiGit, '#F05032'],
+  Postman: [SiPostman, '#FF6C37'],
+  TensorFlow: [SiTensorflow, '#E66A00'],
+  PyTorch: [SiPytorch, '#EE4C2C'],
+  Figma: [SiFigma, '#F24E1E'],
+}
 
 const SKILL_CATEGORIES = [
   {
@@ -147,6 +210,7 @@ export default function Skills() {
         .skills-category-item {
           display: flex;
           align-items: center;
+          gap: 5px;
           flex: 0 1 auto;
           min-width: 0;
           max-width: 100%;
@@ -282,11 +346,24 @@ export default function Skills() {
             <section className="skills-category-row" key={category.name}>
               <h3 className="skills-category-label">{category.name}</h3>
               <ul className="skills-category-items">
-                {category.skills.map(skill => (
-                  <li className="skills-category-item" key={skill}>
-                    {skill}
-                  </li>
-                ))}
+                {category.skills.map(skill => {
+                  const skillIcon = SKILL_ICONS[skill]
+                  const Icon = skillIcon && skillIcon[0]
+                  return (
+                    <li className="skills-category-item" key={skill}>
+                      {Icon && (
+                        <Icon
+                          aria-hidden="true"
+                          focusable="false"
+                          size={16}
+                          color={skillIcon[1]}
+                          style={{ flexShrink: 0 }}
+                        />
+                      )}
+                      <span>{skill}</span>
+                    </li>
+                  )
+                })}
               </ul>
             </section>
           ))}
