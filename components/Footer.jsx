@@ -50,9 +50,9 @@ export default function Footer() {
             <Image
               src="/assets/pic_contact.jpg"
               alt="Zeineddin Ahmad Bachtiar"
-              layout="fill"
-              objectFit="contain"
-              objectPosition="center"
+              fill
+              sizes="(max-width: 767px) 100vw, 33vw"
+              style={{ objectFit: 'contain', objectPosition: 'center' }}
             />
           </div>
         </div>

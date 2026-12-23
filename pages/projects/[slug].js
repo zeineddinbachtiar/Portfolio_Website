@@ -330,11 +330,9 @@ export default function ProjectPage({ project }) {
         {/* Prev / Next */}
         <div className="project-navigation">
           {prev ? (
-            <Link href={`/projects/${prev.slug}`}>
-              <a className="project-navigation-link" aria-label={`Previous project: ${prev.title}`}>
-                <span className="project-navigation-label">← Previous</span>
-                <span className="project-navigation-title">{prev.title}</span>
-              </a>
+            <Link href={`/projects/${prev.slug}`} className="project-navigation-link" aria-label={`Previous project: ${prev.title}`}>
+              <span className="project-navigation-label">← Previous</span>
+              <span className="project-navigation-title">{prev.title}</span>
             </Link>
           ) : (
             <div className="project-navigation-link project-navigation-disabled" aria-disabled="true">
@@ -343,11 +341,9 @@ export default function ProjectPage({ project }) {
             </div>
           )}
           {next ? (
-            <Link href={`/projects/${next.slug}`}>
-              <a className="project-navigation-link project-navigation-next" aria-label={`Next project: ${next.title}`}>
-                <span className="project-navigation-label">Next →</span>
-                <span className="project-navigation-title">{next.title}</span>
-              </a>
+            <Link href={`/projects/${next.slug}`} className="project-navigation-link project-navigation-next" aria-label={`Next project: ${next.title}`}>
+              <span className="project-navigation-label">Next →</span>
+              <span className="project-navigation-title">{next.title}</span>
             </Link>
           ) : (
             <div className="project-navigation-link project-navigation-next project-navigation-disabled" aria-disabled="true">
@@ -358,7 +354,6 @@ export default function ProjectPage({ project }) {
         </div>
 
       </main>
-      {/* eslint-disable-next-line react/no-unknown-property */}
       <style jsx>{`
         .project-page,
         .project-page * {

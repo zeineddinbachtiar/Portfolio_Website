@@ -136,8 +136,7 @@ export default function Projects() {
 
       {/* Desktop — magazine grid */}
       <div className="proj-desktop" style={{ display: 'grid', gridTemplateColumns: '1fr 1px 1fr' }}>
-        <Link href={`/projects/${main.slug}`} passHref legacyBehavior>
-          <a style={heroStyle} onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
+        <Link href={`/projects/${main.slug}`} style={heroStyle} onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
             <div className="pc-img" style={{
               width: '100%', aspectRatio: '16/9', background: '#C4B480',
               marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -162,7 +161,6 @@ export default function Projects() {
             <div className="pc-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--burg)', padding: '8px 16px', border: '1.5px solid var(--burg)', transition: 'all .2s' }}>
               View full project →
             </div>
-          </a>
         </Link>
 
         <div style={{ background: 'var(--ink)', width: '1px' }} />
@@ -200,8 +198,7 @@ export default function Projects() {
       <div className="proj-mobile" style={{ display: 'none', flexDirection: 'column' }}>
 
         {/* Main card */}
-        <Link href={`/projects/${main.slug}`} passHref legacyBehavior>
-          <a style={{ display: 'block', textDecoration: 'none', color: 'inherit', padding: '16px 0 12px' }}>
+        <Link href={`/projects/${main.slug}`} style={{ display: 'block', textDecoration: 'none', color: 'inherit', padding: '16px 0 12px' }}>
             <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', marginBottom: '10px', position: 'relative', background: '#C4B480' }}>
               <img src={main.img} alt={main.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }} />
               <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'var(--ink)', color: 'var(--paper)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '.12em', padding: '4px 8px', fontWeight: 900 }}>{main.cap}</div>
@@ -220,7 +217,6 @@ export default function Projects() {
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.12em', color: 'var(--burg)', padding: '7px 14px', border: '1.5px solid var(--burg)' }}>
               View project →
             </div>
-          </a>
         </Link>
 
         {/* Carousel */}

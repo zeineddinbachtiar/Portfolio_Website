@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/router'
 
 const LINKS = [
   { label: 'Home',       href: '#home'        },
@@ -36,6 +38,7 @@ function focusNavigationTarget(target) {
 }
 
 export default function Navbar() {
+  const router = useRouter()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
@@ -119,7 +122,7 @@ export default function Navbar() {
     setMenuOpen(false)
     if (typeof window !== 'undefined' && window.location.pathname !== '/') {
       if (fromMobileMenu) menuButtonRef.current?.focus()
-      window.location.href = '/' + href
+      router.push('/' + href)
       return
     }
     const target = document.querySelector(href)
@@ -204,7 +207,7 @@ export default function Navbar() {
                 {l.label}
               </a>
             ))}
-            <a href="/resume" style={{
+            <Link href="/resume" style={{
               ...linkStyle,
               color: 'var(--paper)',
               borderLeft: '1px solid var(--burg)',
@@ -215,7 +218,7 @@ export default function Navbar() {
               onMouseLeave={e => e.currentTarget.style.background = 'var(--burg)'}
             >
               Resume ↗
-            </a>
+            </Link>
           </div>
         )}
       </nav>
@@ -254,7 +257,7 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href="/resume" style={{
+          <Link href="/resume" style={{
             display: 'flex', alignItems: 'center',
             padding: '14px 20px', fontSize: '11px', fontWeight: 700,
             textTransform: 'uppercase', letterSpacing: '.14em',
@@ -264,7 +267,7 @@ export default function Navbar() {
             menuButtonRef.current?.focus()
           }}>
             Resume ↗
-          </a>
+          </Link>
       </nav>
     </>
   )

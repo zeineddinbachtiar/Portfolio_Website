@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function Masthead() {
   return (
     <header id="home" style={{
@@ -28,12 +30,12 @@ export default function Masthead() {
           </p>
 
           <div className="masthead-btns" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '16px' }}>
-            <a href="/resume" style={{ minHeight: '42px', padding: '10px 18px', fontSize: '10.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.14em', background: 'var(--ink)', color: 'var(--paper)', display: 'inline-flex', alignItems: 'center', gap: '8px', transition: 'background .18s', cursor: 'pointer' }}
+            <Link href="/resume" style={{ minHeight: '42px', padding: '10px 18px', fontSize: '10.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.14em', background: 'var(--ink)', color: 'var(--paper)', display: 'inline-flex', alignItems: 'center', gap: '8px', transition: 'background .18s', cursor: 'pointer' }}
               onMouseEnter={e => e.currentTarget.style.background = 'var(--burg)'}
               onMouseLeave={e => e.currentTarget.style.background = 'var(--ink)'}
             >
               View CVs <span>→</span>
-            </a>
+            </Link>
             <a href="https://github.com/zeineddinbachtiar" target="_blank" rel="noopener noreferrer" style={{ minHeight: '42px', padding: '10px 18px', fontSize: '10.5px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.14em', background: 'transparent', color: 'var(--ink)', border: '1.5px solid var(--ink)', display: 'inline-flex', alignItems: 'center', gap: '8px', transition: 'all .18s', cursor: 'pointer' }}
               onMouseEnter={e => { e.currentTarget.style.background = 'var(--ink)'; e.currentTarget.style.color = 'var(--paper)' }}
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--ink)' }}

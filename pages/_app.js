@@ -4,7 +4,6 @@ export default function App({ Component, pageProps }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      {/* eslint-disable-next-line react/no-unknown-property */}
       <style jsx global>{`
         .skip-link {
           position: fixed;

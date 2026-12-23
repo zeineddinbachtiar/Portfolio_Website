@@ -8,7 +8,9 @@ export default function CertModal({ cert, onClose }) {
   const isOpen = Boolean(cert)
   const isPdf = Boolean(cert?.file && cert.file.toLowerCase().endsWith('.pdf'))
 
-  onCloseRef.current = onClose
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!isOpen) return undefined

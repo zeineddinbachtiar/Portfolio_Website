@@ -53,6 +53,25 @@ function SecHead({ title }) {
   return <div style={{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.2em', color:'var(--burg)', fontWeight:900, borderBottom:'2px solid var(--ink)', paddingBottom:'7px' }}>{title}</div>
 }
 
+function DlBtn({ label, variant, last, dlActive, onDownload }) {
+  return (
+    <button type="button" aria-label={`Download ${label}`} onClick={() => onDownload(variant)} style={{
+      display:'flex', alignItems:'center', gap:'7px',
+      padding:'9px 18px', fontSize:'11px', textTransform:'uppercase',
+      letterSpacing:'.1em', fontWeight:900, cursor:'pointer',
+      border:'1px solid var(--ink)', borderRight: last ? '1px solid var(--ink)' : 'none',
+      fontFamily:'var(--sans)', transition:'all .18s',
+      color: dlActive===variant ? 'var(--paper)' : 'var(--ink)',
+      background: dlActive===variant ? 'var(--ink)' : 'transparent',
+    }}
+      onMouseEnter={e => { e.currentTarget.style.background='var(--ink)'; e.currentTarget.style.color='var(--paper)' }}
+      onMouseLeave={e => { if(dlActive!==variant){ e.currentTarget.style.background='transparent'; e.currentTarget.style.color='var(--ink)' }}}
+    >
+      ↓ {label}
+    </button>
+  )
+}
+
 const TECH_CHIPS = {
   data: [
     { name:'Python',     svg:<svg viewBox="0 0 20 20" fill="none"><path d="M9.9 2C7.2 2 7.4 3.1 7.4 3.1V5h5.1v.6H5.7S3 5.3 3 8c0 2.7 1.5 2.6 1.5 2.6h.9V8.5S5.3 7 6.8 7h4.3s1.4.02 1.4-1.3V3.5S12.7 2 9.9 2z" fill="#3776AB"/><path d="M10.1 18c2.7 0 2.5-1.1 2.5-1.1V15H7.5v-.6h6.8s2.7.3 2.7-2.4c0-2.7-1.5-2.6-1.5-2.6h-.9v2.1S14.7 13 13.2 13H8.9s-1.4-.02-1.4 1.3v2.2S7.3 18 10.1 18z" fill="#FFD43B"/></svg> },
@@ -124,23 +143,6 @@ export default function Resume() {
     document.body.appendChild(a); a.click(); document.body.removeChild(a)
   }
 
-  const DlBtn = ({ label, variant, last }) => (
-    <button type="button" aria-label={`Download ${label}`} onClick={() => downloadCV(variant)} style={{
-      display:'flex', alignItems:'center', gap:'7px',
-      padding:'9px 18px', fontSize:'11px', textTransform:'uppercase',
-      letterSpacing:'.1em', fontWeight:900, cursor:'pointer',
-      border:'1px solid var(--ink)', borderRight: last ? '1px solid var(--ink)' : 'none',
-      fontFamily:'var(--sans)', transition:'all .18s',
-      color: dlActive===variant ? 'var(--paper)' : 'var(--ink)',
-      background: dlActive===variant ? 'var(--ink)' : 'transparent',
-    }}
-      onMouseEnter={e => { e.currentTarget.style.background='var(--ink)'; e.currentTarget.style.color='var(--paper)' }}
-      onMouseLeave={e => { if(dlActive!==variant){ e.currentTarget.style.background='transparent'; e.currentTarget.style.color='var(--ink)' }}}
-    >
-      ↓ {label}
-    </button>
-  )
-
   const skCell = (label, content, ops, odp, biz, dev, right, last) => {
     const rel = !filter || { ops, odp, biz, dev }[filter]
     return (
@@ -194,11 +196,11 @@ export default function Resume() {
         <div className="resume-toprow" style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'8px 0', borderBottom:'1px solid var(--rule)', fontSize:'11px', textTransform:'uppercase', letterSpacing:'.14em', color:'var(--muted)', fontWeight:700 }}>
           <span>Zeineddin Ahmad Bachtiar · Curriculum Vitae · 2026 Edition</span>
           <div className="resume-dlbtns" style={{ display:'flex' }}>
-            <DlBtn label="General CV"     variant="general" />
-            <DlBtn label="Business Ops"   variant="ops" />
-            <DlBtn label="ODP / MT"       variant="odp" />
-            <DlBtn label="Business / Data" variant="data" />
-            <DlBtn label="Software Dev"   variant="dev" last />
+            <DlBtn label="General CV"     variant="general" dlActive={dlActive} onDownload={downloadCV} />
+            <DlBtn label="Business Ops"   variant="ops" dlActive={dlActive} onDownload={downloadCV} />
+            <DlBtn label="ODP / MT"       variant="odp" dlActive={dlActive} onDownload={downloadCV} />
+            <DlBtn label="Business / Data" variant="data" dlActive={dlActive} onDownload={downloadCV} />
+            <DlBtn label="Software Dev"   variant="dev" dlActive={dlActive} onDownload={downloadCV} last />
           </div>
         </div>
 
