@@ -14,7 +14,7 @@ Tested the local production server and production domain at 1440 px, 768 px, 440
 - 11 routes
 - 44 local route/viewport combinations
 - 44 production route/viewport combinations
-- No HTTP failures
+- No HTTP failures across the 11 application routes tested.
 - No horizontal overflow
 - No broken images
 - No page errors

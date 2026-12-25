@@ -34,4 +34,3 @@ The portfolio is feature-complete and has passed local production-build QA and p
 - The actual Vercel-deployed commit is not established by this QA: the Vercel build log/deployment metadata was not accessible without an authenticated Vercel CLI or dashboard session.
 - The live production domain was smoke-tested, but this does not prove that the current uncommitted documentation or SEO remediation changes are deployed.
 - `robots.txt` and `sitemap.xml` returned HTTP 404 on production during QA and still require deployment verification.
-- Direct Vercel build-log access was not available without a Vercel CLI/session.
