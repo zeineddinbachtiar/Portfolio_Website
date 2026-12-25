@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeineddin-bachtiar.vercel.app/sitemap.xml

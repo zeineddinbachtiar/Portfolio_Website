@@ -181,6 +181,13 @@ export default function ProjectPage({ project }) {
     <>
       <Head>
         <title>{project.title} — Zeineddin Ahmad Bachtiar</title>
+        <meta name="description" content={project.overview} />
+        <link rel="canonical" href={`https://zeineddin-bachtiar.vercel.app/projects/${project.slug}`} />
+        <meta property="og:title" content={`${project.title} — Zeineddin Ahmad Bachtiar`} />
+        <meta property="og:description" content={project.overview} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={`https://zeineddin-bachtiar.vercel.app/projects/${project.slug}`} />
+        <meta property="og:image" content={`https://zeineddin-bachtiar.vercel.app${project.images?.[0] || ''}`} />
       </Head>
       <Navbar />
 

@@ -18,7 +18,7 @@ It includes dedicated project detail pages, application screenshots, source-code
 
 ## Technology Stack
 
-- **Framework:** Next.js 12 (Pages Router), React 18
+- **Framework:** Next.js 16 (Pages Router), React 19
 - **Languages:** JavaScript
 - **Styling:** Tailwind CSS 3, CSS, inline styling
 - **Visualization:** Chart.js
@@ -29,8 +29,8 @@ It includes dedicated project detail pages, application screenshots, source-code
 
 ### Prerequisites
 
-- Node.js
-- pnpm
+- Node.js 20.19+, 22.13+, or 24+
+- pnpm 11+
 
 ### Installation
 Clone the repository and install its dependencies:
@@ -56,7 +56,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the website.
 | `pnpm dev` | Start the development server |
 | `pnpm build` | Create a production build |
 | `pnpm start` | Start the production server |
-| `pnpm lint` | Run Next.js ESLint checks |
+| `pnpm lint` | Run ESLint 10 checks |
 
 ## Project Structure
 

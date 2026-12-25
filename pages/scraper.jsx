@@ -3,10 +3,21 @@ import React from 'react';
 import GMaps from '../public/assets/projects/google_maps.png';
 import { RiRadioButtonFill } from 'react-icons/ri';
 import Link from 'next/link';
+import Head from 'next/head';
 
 const game = () => {
   return (
-    <main id="main-content" className='w-full' tabIndex={-1}>
+    <>
+      <Head>
+        <title>Google Maps Review Scraper — Zeineddin Ahmad Bachtiar</title>
+        <meta name="description" content="Google Maps review scraping and sentiment analysis workflow using Python, Selenium, and Pandas." />
+        <link rel="canonical" href="https://zeineddin-bachtiar.vercel.app/scraper" />
+        <meta property="og:title" content="Google Maps Review Scraper — Zeineddin Ahmad Bachtiar" />
+        <meta property="og:description" content="Automated Google Maps review collection and analysis." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://zeineddin-bachtiar.vercel.app/scraper" />
+      </Head>
+      <main id="main-content" className='w-full' tabIndex={-1}>
       <div 
         className='w-screen h-[70vh] relative bg-cover bg-center bg-no-repeat'
         style={{ backgroundImage: `url(${GMaps.src || GMaps})` }}
@@ -61,7 +72,8 @@ const game = () => {
           <p className='underline cursor-pointer'>Back</p>
         </Link>
       </div>
-    </main>
+      </main>
+    </>
   );
 };
 

@@ -3,10 +3,21 @@ import React from 'react';
 import Game from '../public/assets/projects/game.png';
 import { RiRadioButtonFill } from 'react-icons/ri';
 import Link from 'next/link';
+import Head from 'next/head';
 
 const game = () => {
   return (
-    <main id="main-content" className='w-full' tabIndex={-1}>
+    <>
+      <Head>
+        <title>Story in Summer — Zeineddin Ahmad Bachtiar</title>
+        <meta name="description" content="Original 2D shooter game developed in C++ with the SFML library." />
+        <link rel="canonical" href="https://zeineddin-bachtiar.vercel.app/game" />
+        <meta property="og:title" content="Story in Summer — Zeineddin Ahmad Bachtiar" />
+        <meta property="og:description" content="Original 2D shooter game developed in C++ with SFML." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://zeineddin-bachtiar.vercel.app/game" />
+      </Head>
+      <main id="main-content" className='w-full' tabIndex={-1}>
       <div 
         className='w-screen h-[70vh] relative bg-cover bg-center bg-no-repeat'
         style={{ backgroundImage: `url(${Game.src || Game})` }}
@@ -55,7 +66,8 @@ const game = () => {
           <p className='underline cursor-pointer'>Back</p>
         </Link>
       </div>
-    </main>
+      </main>
+    </>
   );
 };
 

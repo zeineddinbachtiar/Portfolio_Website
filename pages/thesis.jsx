@@ -3,10 +3,21 @@ import React from 'react';
 import Thesis from '../public/assets/projects/thesis_1.png';
 import { RiRadioButtonFill } from 'react-icons/ri';
 import Link from 'next/link';
+import Head from 'next/head';
 
 const game = () => {
   return (
-    <main id="main-content" className='w-full' tabIndex={-1}>
+    <>
+      <Head>
+        <title>IoT Machine Life Monitoring — Zeineddin Ahmad Bachtiar</title>
+        <meta name="description" content="ESP32 and Omron-based IoT machine life monitoring thesis with a Next.js dashboard and Express backend." />
+        <link rel="canonical" href="https://zeineddin-bachtiar.vercel.app/thesis" />
+        <meta property="og:title" content="IoT Machine Life Monitoring — Zeineddin Ahmad Bachtiar" />
+        <meta property="og:description" content="IoT monitoring for lathe machine lifecycle and operational performance." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://zeineddin-bachtiar.vercel.app/thesis" />
+      </Head>
+      <main id="main-content" className='w-full' tabIndex={-1}>
       <div 
         className='w-screen h-[70vh] relative bg-cover bg-center bg-no-repeat'
         style={{ backgroundImage: `url(${Thesis.src || Thesis})` }}
@@ -83,7 +94,8 @@ const game = () => {
           <p className='underline cursor-pointer'>Back</p>
         </Link>
       </div>
-    </main>
+      </main>
+    </>
   );
 };
 

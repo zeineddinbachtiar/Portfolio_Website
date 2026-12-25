@@ -3,10 +3,21 @@ import React from 'react';
 import ECG from '../public/assets/projects/ECG_PIC.png';
 import { RiRadioButtonFill } from 'react-icons/ri';
 import Link from 'next/link';
+import Head from 'next/head';
 
 const game = () => {
   return (
-    <main id="main-content" className='w-full' tabIndex={-1}>
+    <>
+      <Head>
+        <title>ECGuard — Zeineddin Ahmad Bachtiar</title>
+        <meta name="description" content="Wireless ECG monitoring system built with ESP32, AD8232, and a real-time web dashboard." />
+        <link rel="canonical" href="https://zeineddin-bachtiar.vercel.app/ECG" />
+        <meta property="og:title" content="ECGuard — Zeineddin Ahmad Bachtiar" />
+        <meta property="og:description" content="Wireless ECG monitoring system built with ESP32 and a web dashboard." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://zeineddin-bachtiar.vercel.app/ECG" />
+      </Head>
+      <main id="main-content" className='w-full' tabIndex={-1}>
       <div 
         className='w-screen h-[70vh] relative bg-cover bg-center bg-no-repeat'
         style={{ backgroundImage: `url(${ECG.src || ECG})` }}
@@ -74,7 +85,8 @@ const game = () => {
           <p className='underline cursor-pointer'>Back</p>
         </Link>
       </div>
-    </main>
+      </main>
+    </>
   );
 };
 

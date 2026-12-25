@@ -187,7 +187,15 @@ export default function Resume() {
 
   return (
     <>
-      <Head><title>Resume — Zeineddin Ahmad Bachtiar</title></Head>
+      <Head>
+        <title>Resume — Zeineddin Ahmad Bachtiar</title>
+        <meta name="description" content="Resume and curriculum vitae of Zeineddin Ahmad Bachtiar across business operations, data analysis, and software development." />
+        <link rel="canonical" href="https://zeineddin-bachtiar.vercel.app/resume" />
+        <meta property="og:title" content="Resume — Zeineddin Ahmad Bachtiar" />
+        <meta property="og:description" content="Curriculum vitae with experience, projects, skills, and certifications." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://zeineddin-bachtiar.vercel.app/resume" />
+      </Head>
       <Navbar />
 
       <main id="main-content" className="main-content" tabIndex={-1}>
