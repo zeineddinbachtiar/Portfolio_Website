@@ -177,7 +177,7 @@ export default function Resume() {
     { value:'3.34', label:'GPA / 4.00', accent:true },
     { value:'4', label:'Work Experiences' },
     { value:'17', label:'Certifications' },
-    { value:'4', label:'Projects' },
+    { value:'5', label:'Projects' },
   ]
 
   const sidebarSectionsDesktop = [
@@ -317,6 +317,12 @@ export default function Resume() {
             <SecHead title="Projects" />
             {(() => {
               const projects = [
+                {
+                  ops: true, odp: false, biz: true, dev: true,
+                  role: 'StockFlow — Inventory & Order Management System', org: 'Freelance Project · 2026', date: '',
+                  points: ['Built a full-stack inventory and order management system with React 19, TypeScript, Express 5, and PostgreSQL 18','Implemented multi-warehouse inventory, transactional stock movements, audit trails, and the order lifecycle','Added JWT authentication, role-based access control (RBAC), validation, and automated testing'],
+                  tags: ['React 19','TypeScript','Express 5','PostgreSQL 18','JWT','RBAC','Automated Testing']
+                },
                 {
                   ops: false, odp: true, biz: true, dev: false,
                   role: 'E-Commerce Delivery & Satisfaction Analysis', org: 'Personal Project · Apr 2026', date: '',
